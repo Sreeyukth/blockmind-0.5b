@@ -1,0 +1,664 @@
+{
+ "procedure": {
+  "candidates": 40,
+  "search_seeds": 50,
+  "confirm": 3,
+  "max_pieces": 2000,
+  "sigma": 0.35,
+  "rng_seed": 0,
+  "workers": 8,
+  "out": "results/m2/tuning_summary.json",
+  "seed_set": "TUNE_SEEDS",
+  "objective": "mean lines cleared"
+ },
+ "default_id": 0,
+ "selected_id": 2,
+ "selected_weights": {
+  "lines": 0.628577,
+  "holes": 0.410117,
+  "aggregate_height": 0.640497,
+  "bumpiness": 0.162659
+ },
+ "candidates": [
+  {
+   "id": 0,
+   "weights": {
+    "lines": 0.760666,
+    "holes": 0.35663,
+    "aggregate_height": 0.510066,
+    "bumpiness": 0.184483
+   },
+   "search": {
+    "lines_mean": 757.88,
+    "lines_ci95": 32.91846181854796,
+    "pieces_mean": 1910.2,
+    "game_over_rate": 0.14
+   },
+   "confirm": {
+    "lines_mean": 761.88,
+    "lines_ci95": 15.976955118069275,
+    "pieces_mean": 1919.68,
+    "game_over_rate": 0.105
+   }
+  },
+  {
+   "id": 1,
+   "weights": {
+    "lines": 0.902869,
+    "holes": 0.186733,
+    "aggregate_height": 0.343238,
+    "bumpiness": 0.179292
+   },
+   "search": {
+    "lines_mean": 170.88,
+    "lines_ci95": 26.813295153322724,
+    "pieces_mean": 470.74,
+    "game_over_rate": 1.0
+   }
+  },
+  {
+   "id": 2,
+   "weights": {
+    "lines": 0.628577,
+    "holes": 0.410117,
+    "aggregate_height": 0.640497,
+    "bumpiness": 0.162659
+   },
+   "search": {
+    "lines_mean": 793.0,
+    "lines_ci95": 6.827555275499423,
+    "pieces_mean": 1991.9,
+    "game_over_rate": 0.02
+   },
+   "confirm": {
+    "lines_mean": 783.635,
+    "lines_ci95": 10.3247934998333,
+    "pieces_mean": 1968.765,
+    "game_over_rate": 0.045
+   }
+  },
+  {
+   "id": 3,
+   "weights": {
+    "lines": 0.501507,
+    "holes": 0.397878,
+    "aggregate_height": 0.752774,
+    "bumpiness": 0.153347
+   },
+   "search": {
+    "lines_mean": 774.44,
+    "lines_ci95": 29.87472917709548,
+    "pieces_mean": 1947.62,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 4,
+   "weights": {
+    "lines": 0.657316,
+    "holes": 0.616118,
+    "aggregate_height": 0.407354,
+    "bumpiness": 0.149659
+   },
+   "search": {
+    "lines_mean": 793.06,
+    "lines_ci95": 6.830797684370398,
+    "pieces_mean": 1991.9,
+    "game_over_rate": 0.02
+   },
+   "confirm": {
+    "lines_mean": 755.675,
+    "lines_ci95": 17.832235420019554,
+    "pieces_mean": 1900.29,
+    "game_over_rate": 0.125
+   }
+  },
+  {
+   "id": 5,
+   "weights": {
+    "lines": 0.927438,
+    "holes": 0.109685,
+    "aggregate_height": 0.354282,
+    "bumpiness": 0.04809
+   },
+   "search": {
+    "lines_mean": 772.6,
+    "lines_ci95": 29.781114853544352,
+    "pieces_mean": 1943.92,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 6,
+   "weights": {
+    "lines": 0.526338,
+    "holes": 0.514746,
+    "aggregate_height": 0.666959,
+    "bumpiness": 0.114761
+   },
+   "search": {
+    "lines_mean": 691.34,
+    "lines_ci95": 54.18323799977996,
+    "pieces_mean": 1745.9,
+    "game_over_rate": 0.26
+   }
+  },
+  {
+   "id": 7,
+   "weights": {
+    "lines": 0.768229,
+    "holes": 0.434184,
+    "aggregate_height": 0.388733,
+    "bumpiness": 0.264945
+   },
+   "search": {
+    "lines_mean": 348.62,
+    "lines_ci95": 57.6921434417131,
+    "pieces_mean": 913.56,
+    "game_over_rate": 0.92
+   }
+  },
+  {
+   "id": 8,
+   "weights": {
+    "lines": 0.972823,
+    "holes": 0.130154,
+    "aggregate_height": 0.149509,
+    "bumpiness": 0.119677
+   },
+   "search": {
+    "lines_mean": 167.8,
+    "lines_ci95": 24.71235902620387,
+    "pieces_mean": 463.28,
+    "game_over_rate": 1.0
+   }
+  },
+  {
+   "id": 9,
+   "weights": {
+    "lines": 0.653243,
+    "holes": 0.60044,
+    "aggregate_height": 0.431756,
+    "bumpiness": 0.162272
+   },
+   "search": {
+    "lines_mean": 793.02,
+    "lines_ci95": 6.8287907675663915,
+    "pieces_mean": 1991.9,
+    "game_over_rate": 0.02
+   },
+   "confirm": {
+    "lines_mean": 781.98,
+    "lines_ci95": 10.804471866630038,
+    "pieces_mean": 1964.71,
+    "game_over_rate": 0.05
+   }
+  },
+  {
+   "id": 10,
+   "weights": {
+    "lines": 0.711501,
+    "holes": 0.252138,
+    "aggregate_height": 0.645541,
+    "bumpiness": 0.116061
+   },
+   "search": {
+    "lines_mean": 774.44,
+    "lines_ci95": 29.87472917709548,
+    "pieces_mean": 1947.62,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 11,
+   "weights": {
+    "lines": 0.845732,
+    "holes": 0.264375,
+    "aggregate_height": 0.449685,
+    "bumpiness": 0.112373
+   },
+   "search": {
+    "lines_mean": 793.0,
+    "lines_ci95": 6.827555275499423,
+    "pieces_mean": 1991.9,
+    "game_over_rate": 0.02
+   }
+  },
+  {
+   "id": 12,
+   "weights": {
+    "lines": 0.504731,
+    "holes": 0.613199,
+    "aggregate_height": 0.550282,
+    "bumpiness": 0.257728
+   },
+   "search": {
+    "lines_mean": 757.78,
+    "lines_ci95": 32.90957504513238,
+    "pieces_mean": 1910.2,
+    "game_over_rate": 0.14
+   }
+  },
+  {
+   "id": 13,
+   "weights": {
+    "lines": 0.605063,
+    "holes": 0.662756,
+    "aggregate_height": 0.430657,
+    "bumpiness": 0.095849
+   },
+   "search": {
+    "lines_mean": 707.96,
+    "lines_ci95": 50.55152602354156,
+    "pieces_mean": 1786.96,
+    "game_over_rate": 0.22
+   }
+  },
+  {
+   "id": 14,
+   "weights": {
+    "lines": 0.8922,
+    "holes": 0.370951,
+    "aggregate_height": 0.202888,
+    "bumpiness": 0.158778
+   },
+   "search": {
+    "lines_mean": 354.58,
+    "lines_ci95": 57.2179047903294,
+    "pieces_mean": 929.4,
+    "game_over_rate": 0.94
+   }
+  },
+  {
+   "id": 15,
+   "weights": {
+    "lines": 0.849684,
+    "holes": 0.374169,
+    "aggregate_height": 0.359006,
+    "bumpiness": 0.095654
+   },
+   "search": {
+    "lines_mean": 774.36,
+    "lines_ci95": 29.909767485769592,
+    "pieces_mean": 1947.44,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 16,
+   "weights": {
+    "lines": 0.723703,
+    "holes": 0.19131,
+    "aggregate_height": 0.649636,
+    "bumpiness": 0.132767
+   },
+   "search": {
+    "lines_mean": 793.0,
+    "lines_ci95": 6.827555275499423,
+    "pieces_mean": 1991.9,
+    "game_over_rate": 0.02
+   }
+  },
+  {
+   "id": 17,
+   "weights": {
+    "lines": 0.736189,
+    "holes": 0.391112,
+    "aggregate_height": 0.513735,
+    "bumpiness": 0.202813
+   },
+   "search": {
+    "lines_mean": 760.8,
+    "lines_ci95": 32.33546198463848,
+    "pieces_mean": 1917.34,
+    "game_over_rate": 0.14
+   }
+  },
+  {
+   "id": 18,
+   "weights": {
+    "lines": 0.656273,
+    "holes": 0.348683,
+    "aggregate_height": 0.619118,
+    "bumpiness": 0.25381
+   },
+   "search": {
+    "lines_mean": 354.58,
+    "lines_ci95": 57.2179047903294,
+    "pieces_mean": 929.4,
+    "game_over_rate": 0.94
+   }
+  },
+  {
+   "id": 19,
+   "weights": {
+    "lines": 0.689453,
+    "holes": 0.341706,
+    "aggregate_height": 0.586766,
+    "bumpiness": 0.252184
+   },
+   "search": {
+    "lines_mean": 354.58,
+    "lines_ci95": 57.2179047903294,
+    "pieces_mean": 929.4,
+    "game_over_rate": 0.94
+   }
+  },
+  {
+   "id": 20,
+   "weights": {
+    "lines": 0.637226,
+    "holes": 0.141179,
+    "aggregate_height": 0.7497,
+    "bumpiness": 0.109367
+   },
+   "search": {
+    "lines_mean": 768.34,
+    "lines_ci95": 33.118716160817584,
+    "pieces_mean": 1931.74,
+    "game_over_rate": 0.06
+   }
+  },
+  {
+   "id": 21,
+   "weights": {
+    "lines": 0.952635,
+    "holes": 0.147304,
+    "aggregate_height": 0.241331,
+    "bumpiness": 0.112016
+   },
+   "search": {
+    "lines_mean": 359.78,
+    "lines_ci95": 57.17882143636051,
+    "pieces_mean": 941.52,
+    "game_over_rate": 0.92
+   }
+  },
+  {
+   "id": 22,
+   "weights": {
+    "lines": 0.69875,
+    "holes": 0.27034,
+    "aggregate_height": 0.655101,
+    "bumpiness": 0.097503
+   },
+   "search": {
+    "lines_mean": 766.12,
+    "lines_ci95": 31.948439614153305,
+    "pieces_mean": 1928.46,
+    "game_over_rate": 0.1
+   }
+  },
+  {
+   "id": 23,
+   "weights": {
+    "lines": 0.791482,
+    "holes": 0.192645,
+    "aggregate_height": 0.568523,
+    "bumpiness": 0.115002
+   },
+   "search": {
+    "lines_mean": 793.0,
+    "lines_ci95": 6.827555275499423,
+    "pieces_mean": 1991.9,
+    "game_over_rate": 0.02
+   }
+  },
+  {
+   "id": 24,
+   "weights": {
+    "lines": 0.3614,
+    "holes": 0.323549,
+    "aggregate_height": 0.863126,
+    "bumpiness": 0.140423
+   },
+   "search": {
+    "lines_mean": 768.34,
+    "lines_ci95": 33.118716160817584,
+    "pieces_mean": 1931.74,
+    "game_over_rate": 0.06
+   }
+  },
+  {
+   "id": 25,
+   "weights": {
+    "lines": 0.84184,
+    "holes": 0.330067,
+    "aggregate_height": 0.399467,
+    "bumpiness": 0.150953
+   },
+   "search": {
+    "lines_mean": 757.88,
+    "lines_ci95": 32.91846181854796,
+    "pieces_mean": 1910.2,
+    "game_over_rate": 0.14
+   }
+  },
+  {
+   "id": 26,
+   "weights": {
+    "lines": 0.591464,
+    "holes": 0.268861,
+    "aggregate_height": 0.6455,
+    "bumpiness": 0.401515
+   },
+   "search": {
+    "lines_mean": 169.46,
+    "lines_ci95": 26.543130792519555,
+    "pieces_mean": 467.32,
+    "game_over_rate": 1.0
+   }
+  },
+  {
+   "id": 27,
+   "weights": {
+    "lines": 0.789174,
+    "holes": 0.363665,
+    "aggregate_height": 0.480708,
+    "bumpiness": 0.11778
+   },
+   "search": {
+    "lines_mean": 774.36,
+    "lines_ci95": 29.909767485769592,
+    "pieces_mean": 1947.44,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 28,
+   "weights": {
+    "lines": 0.702338,
+    "holes": 0.266269,
+    "aggregate_height": 0.612804,
+    "bumpiness": 0.245549
+   },
+   "search": {
+    "lines_mean": 354.58,
+    "lines_ci95": 57.2179047903294,
+    "pieces_mean": 929.4,
+    "game_over_rate": 0.94
+   }
+  },
+  {
+   "id": 29,
+   "weights": {
+    "lines": 0.810665,
+    "holes": 0.278589,
+    "aggregate_height": 0.505075,
+    "bumpiness": 0.100547
+   },
+   "search": {
+    "lines_mean": 774.44,
+    "lines_ci95": 29.87472917709548,
+    "pieces_mean": 1947.62,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 30,
+   "weights": {
+    "lines": 0.819259,
+    "holes": 0.369259,
+    "aggregate_height": 0.414506,
+    "bumpiness": 0.143691
+   },
+   "search": {
+    "lines_mean": 782.26,
+    "lines_ci95": 18.648804986829585,
+    "pieces_mean": 1967.1,
+    "game_over_rate": 0.04
+   }
+  },
+  {
+   "id": 31,
+   "weights": {
+    "lines": 0.712296,
+    "holes": 0.387832,
+    "aggregate_height": 0.332133,
+    "bumpiness": 0.481568
+   },
+   "search": {
+    "lines_mean": 43.1,
+    "lines_ci95": 4.620697401908071,
+    "pieces_mean": 150.5,
+    "game_over_rate": 1.0
+   }
+  },
+  {
+   "id": 32,
+   "weights": {
+    "lines": 0.73626,
+    "holes": 0.32681,
+    "aggregate_height": 0.571238,
+    "bumpiness": 0.157493
+   },
+   "search": {
+    "lines_mean": 782.16,
+    "lines_ci95": 18.64266938345472,
+    "pieces_mean": 1967.1,
+    "game_over_rate": 0.04
+   }
+  },
+  {
+   "id": 33,
+   "weights": {
+    "lines": 0.75331,
+    "holes": 0.352348,
+    "aggregate_height": 0.550827,
+    "bumpiness": 0.070458
+   },
+   "search": {
+    "lines_mean": 661.7,
+    "lines_ci95": 59.602829787854866,
+    "pieces_mean": 1674.5,
+    "game_over_rate": 0.34
+   }
+  },
+  {
+   "id": 34,
+   "weights": {
+    "lines": 0.818609,
+    "holes": 0.28087,
+    "aggregate_height": 0.47406,
+    "bumpiness": 0.162042
+   },
+   "search": {
+    "lines_mean": 757.84,
+    "lines_ci95": 32.914994231517035,
+    "pieces_mean": 1910.2,
+    "game_over_rate": 0.14
+   }
+  },
+  {
+   "id": 35,
+   "weights": {
+    "lines": 0.734835,
+    "holes": 0.516297,
+    "aggregate_height": 0.394603,
+    "bumpiness": 0.194277
+   },
+   "search": {
+    "lines_mean": 757.82,
+    "lines_ci95": 32.913048805651535,
+    "pieces_mean": 1910.2,
+    "game_over_rate": 0.14
+   }
+  },
+  {
+   "id": 36,
+   "weights": {
+    "lines": 0.473596,
+    "holes": 0.244638,
+    "aggregate_height": 0.812697,
+    "bumpiness": 0.235334
+   },
+   "search": {
+    "lines_mean": 760.8,
+    "lines_ci95": 32.33546198463848,
+    "pieces_mean": 1917.34,
+    "game_over_rate": 0.14
+   }
+  },
+  {
+   "id": 37,
+   "weights": {
+    "lines": 0.77596,
+    "holes": 0.448848,
+    "aggregate_height": 0.43449,
+    "bumpiness": 0.087407
+   },
+   "search": {
+    "lines_mean": 691.26,
+    "lines_ci95": 54.17147296868344,
+    "pieces_mean": 1745.9,
+    "game_over_rate": 0.26
+   }
+  },
+  {
+   "id": 38,
+   "weights": {
+    "lines": 0.889729,
+    "holes": 0.312002,
+    "aggregate_height": 0.323485,
+    "bumpiness": 0.079972
+   },
+   "search": {
+    "lines_mean": 774.36,
+    "lines_ci95": 29.909767485769592,
+    "pieces_mean": 1947.44,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 39,
+   "weights": {
+    "lines": 0.852949,
+    "holes": 0.295202,
+    "aggregate_height": 0.419394,
+    "bumpiness": 0.097174
+   },
+   "search": {
+    "lines_mean": 774.44,
+    "lines_ci95": 29.87472917709548,
+    "pieces_mean": 1947.62,
+    "game_over_rate": 0.08
+   }
+  },
+  {
+   "id": 40,
+   "weights": {
+    "lines": 0.718561,
+    "holes": 0.541056,
+    "aggregate_height": 0.39416,
+    "bumpiness": 0.188591
+   },
+   "search": {
+    "lines_mean": 757.84,
+    "lines_ci95": 32.91480749056266,
+    "pieces_mean": 1910.2,
+    "game_over_rate": 0.14
+   }
+  }
+ ],
+ "cpu_seconds_wall": 723.8
+}

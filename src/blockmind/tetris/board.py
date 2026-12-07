@@ -83,17 +83,22 @@ def masks_to_rows(masks: Sequence[int]) -> tuple[str, ...]:
 
 
 def features_from_masks(visible: Sequence[int]) -> dict:
-    heights = []
+    """Features of the 20 visible row masks (rules §9). Scans rows top to bottom once."""
+    heights = [0] * WIDTH
+    seen = 0  # columns that have an occupied cell at or above the current row
     holes = 0
-    for c in range(WIDTH):
-        bit = 1 << c
-        height = 0
-        for r, m in enumerate(visible):
-            if m & bit:
-                height = VISIBLE_HEIGHT - r
-                holes += sum(1 for m2 in visible[r + 1 :] if not m2 & bit)
-                break
-        heights.append(height)
+    for r, m in enumerate(visible):
+        new = m & ~seen
+        if new:
+            h = VISIBLE_HEIGHT - r
+            c = 0
+            while new:
+                if new & 1:
+                    heights[c] = h
+                new >>= 1
+                c += 1
+            seen |= m
+        holes += (seen & ~m).bit_count()
     return {
         "column_heights": heights,
         "aggregate_height": sum(heights),

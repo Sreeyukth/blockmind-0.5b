@@ -13,6 +13,7 @@ from .environment import (
 )
 from .pieces import PIECES, piece_shape
 from .render import render_observation
+from .simulate import SimResult, simulate
 
 __all__ = [
     "PIECES",
@@ -21,10 +22,12 @@ __all__ = [
     "IllegalActionError",
     "Observation",
     "Placement",
+    "SimResult",
     "StepResult",
     "TetrisEnv",
     "board_features",
     "legal_placements",
     "piece_shape",
     "render_observation",
+    "simulate",
 ]

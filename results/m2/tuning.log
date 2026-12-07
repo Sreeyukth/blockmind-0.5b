@@ -1,0 +1,47 @@
+[ 0] {'lines': 0.760666, 'holes': 0.35663, 'aggregate_height': 0.510066, 'bumpiness': 0.184483} lines=757.9±32.9 go=0.14
+[ 1] {'lines': 0.902869, 'holes': 0.186733, 'aggregate_height': 0.343238, 'bumpiness': 0.179292} lines=170.9±26.8 go=1.00
+[ 2] {'lines': 0.628577, 'holes': 0.410117, 'aggregate_height': 0.640497, 'bumpiness': 0.162659} lines=793.0±6.8 go=0.02
+[ 3] {'lines': 0.501507, 'holes': 0.397878, 'aggregate_height': 0.752774, 'bumpiness': 0.153347} lines=774.4±29.9 go=0.08
+[ 4] {'lines': 0.657316, 'holes': 0.616118, 'aggregate_height': 0.407354, 'bumpiness': 0.149659} lines=793.1±6.8 go=0.02
+[ 5] {'lines': 0.927438, 'holes': 0.109685, 'aggregate_height': 0.354282, 'bumpiness': 0.04809} lines=772.6±29.8 go=0.08
+[ 6] {'lines': 0.526338, 'holes': 0.514746, 'aggregate_height': 0.666959, 'bumpiness': 0.114761} lines=691.3±54.2 go=0.26
+[ 7] {'lines': 0.768229, 'holes': 0.434184, 'aggregate_height': 0.388733, 'bumpiness': 0.264945} lines=348.6±57.7 go=0.92
+[ 8] {'lines': 0.972823, 'holes': 0.130154, 'aggregate_height': 0.149509, 'bumpiness': 0.119677} lines=167.8±24.7 go=1.00
+[ 9] {'lines': 0.653243, 'holes': 0.60044, 'aggregate_height': 0.431756, 'bumpiness': 0.162272} lines=793.0±6.8 go=0.02
+[10] {'lines': 0.711501, 'holes': 0.252138, 'aggregate_height': 0.645541, 'bumpiness': 0.116061} lines=774.4±29.9 go=0.08
+[11] {'lines': 0.845732, 'holes': 0.264375, 'aggregate_height': 0.449685, 'bumpiness': 0.112373} lines=793.0±6.8 go=0.02
+[12] {'lines': 0.504731, 'holes': 0.613199, 'aggregate_height': 0.550282, 'bumpiness': 0.257728} lines=757.8±32.9 go=0.14
+[13] {'lines': 0.605063, 'holes': 0.662756, 'aggregate_height': 0.430657, 'bumpiness': 0.095849} lines=708.0±50.6 go=0.22
+[14] {'lines': 0.8922, 'holes': 0.370951, 'aggregate_height': 0.202888, 'bumpiness': 0.158778} lines=354.6±57.2 go=0.94
+[15] {'lines': 0.849684, 'holes': 0.374169, 'aggregate_height': 0.359006, 'bumpiness': 0.095654} lines=774.4±29.9 go=0.08
+[16] {'lines': 0.723703, 'holes': 0.19131, 'aggregate_height': 0.649636, 'bumpiness': 0.132767} lines=793.0±6.8 go=0.02
+[17] {'lines': 0.736189, 'holes': 0.391112, 'aggregate_height': 0.513735, 'bumpiness': 0.202813} lines=760.8±32.3 go=0.14
+[18] {'lines': 0.656273, 'holes': 0.348683, 'aggregate_height': 0.619118, 'bumpiness': 0.25381} lines=354.6±57.2 go=0.94
+[19] {'lines': 0.689453, 'holes': 0.341706, 'aggregate_height': 0.586766, 'bumpiness': 0.252184} lines=354.6±57.2 go=0.94
+[20] {'lines': 0.637226, 'holes': 0.141179, 'aggregate_height': 0.7497, 'bumpiness': 0.109367} lines=768.3±33.1 go=0.06
+[21] {'lines': 0.952635, 'holes': 0.147304, 'aggregate_height': 0.241331, 'bumpiness': 0.112016} lines=359.8±57.2 go=0.92
+[22] {'lines': 0.69875, 'holes': 0.27034, 'aggregate_height': 0.655101, 'bumpiness': 0.097503} lines=766.1±31.9 go=0.10
+[23] {'lines': 0.791482, 'holes': 0.192645, 'aggregate_height': 0.568523, 'bumpiness': 0.115002} lines=793.0±6.8 go=0.02
+[24] {'lines': 0.3614, 'holes': 0.323549, 'aggregate_height': 0.863126, 'bumpiness': 0.140423} lines=768.3±33.1 go=0.06
+[25] {'lines': 0.84184, 'holes': 0.330067, 'aggregate_height': 0.399467, 'bumpiness': 0.150953} lines=757.9±32.9 go=0.14
+[26] {'lines': 0.591464, 'holes': 0.268861, 'aggregate_height': 0.6455, 'bumpiness': 0.401515} lines=169.5±26.5 go=1.00
+[27] {'lines': 0.789174, 'holes': 0.363665, 'aggregate_height': 0.480708, 'bumpiness': 0.11778} lines=774.4±29.9 go=0.08
+[28] {'lines': 0.702338, 'holes': 0.266269, 'aggregate_height': 0.612804, 'bumpiness': 0.245549} lines=354.6±57.2 go=0.94
+[29] {'lines': 0.810665, 'holes': 0.278589, 'aggregate_height': 0.505075, 'bumpiness': 0.100547} lines=774.4±29.9 go=0.08
+[30] {'lines': 0.819259, 'holes': 0.369259, 'aggregate_height': 0.414506, 'bumpiness': 0.143691} lines=782.3±18.6 go=0.04
+[31] {'lines': 0.712296, 'holes': 0.387832, 'aggregate_height': 0.332133, 'bumpiness': 0.481568} lines=43.1±4.6 go=1.00
+[32] {'lines': 0.73626, 'holes': 0.32681, 'aggregate_height': 0.571238, 'bumpiness': 0.157493} lines=782.2±18.6 go=0.04
+[33] {'lines': 0.75331, 'holes': 0.352348, 'aggregate_height': 0.550827, 'bumpiness': 0.070458} lines=661.7±59.6 go=0.34
+[34] {'lines': 0.818609, 'holes': 0.28087, 'aggregate_height': 0.47406, 'bumpiness': 0.162042} lines=757.8±32.9 go=0.14
+[35] {'lines': 0.734835, 'holes': 0.516297, 'aggregate_height': 0.394603, 'bumpiness': 0.194277} lines=757.8±32.9 go=0.14
+[36] {'lines': 0.473596, 'holes': 0.244638, 'aggregate_height': 0.812697, 'bumpiness': 0.235334} lines=760.8±32.3 go=0.14
+[37] {'lines': 0.77596, 'holes': 0.448848, 'aggregate_height': 0.43449, 'bumpiness': 0.087407} lines=691.3±54.2 go=0.26
+[38] {'lines': 0.889729, 'holes': 0.312002, 'aggregate_height': 0.323485, 'bumpiness': 0.079972} lines=774.4±29.9 go=0.08
+[39] {'lines': 0.852949, 'holes': 0.295202, 'aggregate_height': 0.419394, 'bumpiness': 0.097174} lines=774.4±29.9 go=0.08
+[40] {'lines': 0.718561, 'holes': 0.541056, 'aggregate_height': 0.39416, 'bumpiness': 0.188591} lines=757.8±32.9 go=0.14
+confirm [ 4] lines=755.7±17.8
+confirm [ 9] lines=782.0±10.8
+confirm [ 2] lines=783.6±10.3
+confirm [ 0] lines=761.9±16.0
+selected 2 {'lines': 0.628577, 'holes': 0.410117, 'aggregate_height': 0.640497, 'bumpiness': 0.162659} -> results/m2/tuning_summary.json
+exit 0

@@ -4,7 +4,13 @@ __pycache__/
 .pytest_cache/
 data/
 runs/
-results/
+# Raw experiment outputs stay local; small summaries are committed.
+results/**
+!results/**/
+!results/**/*summary*.json
+!results/**/*summary*.md
+!results/**/*.log
+!results/**/example_trajectory.txt
 *.safetensors
 *.bin
 .env

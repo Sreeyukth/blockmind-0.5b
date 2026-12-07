@@ -50,3 +50,60 @@ dependencies. The board is stored as one 10-bit integer mask per row.
 
 The project pins Python 3.11 in `.python-version` to match the Kaggle
 runtime. Dependencies are locked in `uv.lock`.
+
+## D-007: Seed sets and evaluation protocol `eval-v1` (2026-12-07, M2)
+
+The fixed, disjoint seed sets are in `src/blockmind/seeds.py`, and the
+protocol is in `docs/evaluation_protocol.md`:
+
+| Set | Range | Use |
+|---|---|---|
+| `TUNE_SEEDS` | 100,000–100,199 | Heuristic tuning |
+| `DEV_SEEDS` | 200,000–200,999 | Reports and model selection |
+| `DATA_TRAIN_SEEDS` | 1,000,000–1,999,999 | Demonstrations |
+| `DATA_VAL_SEEDS` | 3,000,000–3,099,999 | SFT validation |
+| `TEST_SEEDS` | 9,000,000–9,000,999 | Final evaluation only; not touched before M5 |
+
+Agents see only the `Observation`: the board, the current piece, 1 next
+piece and the legal actions. This matches what the language model sees.
+
+## D-008: Heuristic weight tuning (2026-12-07, M2)
+
+- **Starting point:** the published weights (Yiyuan Lee, 2013). Only the
+  ratios between weights matter for choosing a move, so every candidate is
+  scaled to length 1.
+- **Search:** the default plus 40 random variations. Each weight was
+  multiplied by `exp(N(0, 0.35))`, using a fixed random seed of 0.
+- **Scoring:** mean lines cleared on the first 50 `TUNE_SEEDS`, with a
+  2,000-piece cap. The top 3 and the default were then re-run on all 200
+  `TUNE_SEEDS`.
+- **Selected:** candidate #2, with lines=0.628577, holes=0.410117,
+  aggregate_height=0.640497 and bumpiness=0.162659.
+- **Result on the 200 `TUNE_SEEDS`:**
+
+  | Weights | Lines cleared | Games ending early |
+  |---|---|---|
+  | Default | 761.9 ± 16.0 | 10.5% |
+  | Tuned | 783.6 ± 10.3 | 4.5% |
+
+- **Cost:** 724 s of CPU wall time.
+- **Caveat:** candidate #4 tied for the top search score but was worse than
+  the default on all 200 seeds. Selecting from a small search set inflates
+  results, so the reported comparison uses `DEV_SEEDS`.
+- **Not tuned separately:** the 2-ply agent uses the same tuned weights.
+- **Raw output:** `results/m2/tuning_summary.json`, `results/m2/tuning.log`.
+
+## D-009: Evaluation horizons (2026-12-07, M2)
+
+- **Comparison horizon: 500 pieces** for every agent, including the
+  language models later.
+  - Why: at most 200 lines are possible in 500 pieces. That is a short
+    enough horizon for GPU inference on 1,000 seeds, and long enough that
+    weak agents top out.
+  - Cost: the 1-ply heuristic almost always survives 500 pieces, so the
+    teachers are close to the ceiling at this horizon.
+- **Teacher-strength horizon: 5,000 pieces,** reported for the heuristics
+  only.
+  - Why: the default 1-ply agent's median survival was about 2,700 pieces
+    on 16 tuning seeds, so a longer horizon is needed to tell the teachers
+    apart.
