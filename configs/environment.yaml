@@ -1,0 +1,12 @@
+# Environment configuration. Must match docs/rules.md; do not edit without a decisions.md entry.
+rules_version: rules-v1
+board:
+  width: 10
+  visible_height: 20
+  hidden_rows: 4
+placement_model: drop_only        # (rotation, column) + hard drop
+piece_generator: seven_bag        # random.Random(seed).shuffle over I O T S Z J L
+preview_pieces: 1
+hold: false
+line_scores: [0, 100, 300, 500, 800]
+top_out: hidden_rows_occupied_after_clear
