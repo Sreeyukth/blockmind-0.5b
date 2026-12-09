@@ -1,0 +1,214 @@
+{
+ "tuned_weights": {
+  "lines": 0.628577,
+  "holes": 0.410117,
+  "aggregate_height": 0.640497,
+  "bumpiness": 0.162659
+ },
+ "runs": [
+  {
+   "pieces_placed": {
+    "mean": 20.234,
+    "std": 3.4130988851775155,
+    "ci95": 0.21154606058823217,
+    "min": 8,
+    "median": 20.0,
+    "max": 30
+   },
+   "lines_cleared": {
+    "mean": 0.007,
+    "std": 0.08337265738837883,
+    "ci95": 0.005167490841791594,
+    "min": 0,
+    "median": 0.0,
+    "max": 1
+   },
+   "score": {
+    "mean": 0.7,
+    "std": 8.337265738837884,
+    "ci95": 0.5167490841791594,
+    "min": 0,
+    "median": 0.0,
+    "max": 100
+   },
+   "game_over_rate": 1.0,
+   "invalid_action_rate": 0.0,
+   "n_games": 1000,
+   "max_pieces": 500,
+   "agent": "random",
+   "label": "random",
+   "seed_set": "DEV_SEEDS[:1000]",
+   "wall_seconds": 1.0
+  },
+  {
+   "pieces_placed": {
+    "mean": 497.808,
+    "std": 21.79098749483373,
+    "ci95": 1.3506193977792558,
+    "min": 158,
+    "median": 500.0,
+    "max": 500
+   },
+   "lines_cleared": {
+    "mean": 194.702,
+    "std": 10.433561041178606,
+    "ci95": 0.6466788131318361,
+    "min": 45,
+    "median": 196.0,
+    "max": 199
+   },
+   "score": {
+    "mean": 21224.9,
+    "std": 1233.6085238032363,
+    "ci95": 76.45984845383882,
+    "min": 4500,
+    "median": 21300.0,
+    "max": 23200
+   },
+   "game_over_rate": 0.014,
+   "invalid_action_rate": 0.0,
+   "n_games": 1000,
+   "max_pieces": 500,
+   "agent": "heuristic-1ply",
+   "label": "heuristic-1ply-default",
+   "seed_set": "DEV_SEEDS[:1000]",
+   "wall_seconds": 77.7
+  },
+  {
+   "pieces_placed": {
+    "mean": 499.664,
+    "std": 8.127798225841978,
+    "ci95": 0.503766153216351,
+    "min": 250,
+    "median": 500.0,
+    "max": 500
+   },
+   "lines_cleared": {
+    "mean": 196.108,
+    "std": 4.570813494335554,
+    "ci95": 0.28330195547789644,
+    "min": 83,
+    "median": 197.0,
+    "max": 200
+   },
+   "score": {
+    "mean": 21828.9,
+    "std": 722.4367031096912,
+    "ci95": 44.77709076373766,
+    "min": 9600,
+    "median": 21800.0,
+    "max": 24200
+   },
+   "game_over_rate": 0.004,
+   "invalid_action_rate": 0.0,
+   "n_games": 1000,
+   "max_pieces": 500,
+   "agent": "heuristic-1ply",
+   "label": "heuristic-1ply-tuned",
+   "seed_set": "DEV_SEEDS[:1000]",
+   "wall_seconds": 77.0
+  },
+  {
+   "pieces_placed": {
+    "mean": 500.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 500,
+    "median": 500.0,
+    "max": 500
+   },
+   "lines_cleared": {
+    "mean": 198.297,
+    "std": 0.7891710841129445,
+    "ci95": 0.04891333055108802,
+    "min": 195,
+    "median": 198.0,
+    "max": 199
+   },
+   "score": {
+    "mean": 22051.9,
+    "std": 429.73990971284013,
+    "ci95": 26.63555555688674,
+    "min": 20700,
+    "median": 22000.0,
+    "max": 23500
+   },
+   "game_over_rate": 0.0,
+   "invalid_action_rate": 0.0,
+   "n_games": 1000,
+   "max_pieces": 500,
+   "agent": "heuristic-2ply",
+   "label": "heuristic-2ply-tuned",
+   "seed_set": "DEV_SEEDS[:1000]",
+   "wall_seconds": 1491.5
+  },
+  {
+   "pieces_placed": {
+    "mean": 4634.915,
+    "std": 1036.7940045037876,
+    "ci95": 143.69231797052407,
+    "min": 484,
+    "median": 5000.0,
+    "max": 5000
+   },
+   "lines_cleared": {
+    "mean": 1848.845,
+    "std": 418.9598679766357,
+    "ci95": 58.06487528349475,
+    "min": 177,
+    "median": 1997.0,
+    "max": 1999
+   },
+   "score": {
+    "mean": 206375.0,
+    "std": 46758.42571130897,
+    "ci95": 6480.3871800225015,
+    "min": 20600,
+    "median": 222400.0,
+    "max": 227100
+   },
+   "game_over_rate": 0.135,
+   "invalid_action_rate": 0.0,
+   "n_games": 200,
+   "max_pieces": 5000,
+   "agent": "heuristic-1ply",
+   "label": "heuristic-1ply-tuned",
+   "seed_set": "DEV_SEEDS[:200]",
+   "wall_seconds": 149.2
+  },
+  {
+   "pieces_placed": {
+    "mean": 5000.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 5000,
+    "median": 5000.0,
+    "max": 5000
+   },
+   "lines_cleared": {
+    "mean": 1998.22,
+    "std": 0.756042326857432,
+    "ci95": 0.209564241224499,
+    "min": 1996,
+    "median": 1998.0,
+    "max": 1999
+   },
+   "score": {
+    "mean": 222502.0,
+    "std": 1127.916663588228,
+    "ci95": 312.6425484031244,
+    "min": 220000,
+    "median": 222500.0,
+    "max": 225400
+   },
+   "game_over_rate": 0.0,
+   "invalid_action_rate": 0.0,
+   "n_games": 50,
+   "max_pieces": 5000,
+   "agent": "heuristic-2ply",
+   "label": "heuristic-2ply-tuned",
+   "seed_set": "DEV_SEEDS[:50]",
+   "wall_seconds": 914.5
+  }
+ ]
+}

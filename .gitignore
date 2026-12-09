@@ -2,8 +2,8 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
-runs/
+/data/
+/runs/
 # Raw experiment outputs stay local; small summaries are committed.
 results/**
 !results/**/

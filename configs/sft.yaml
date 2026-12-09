@@ -1,0 +1,36 @@
+# Main SFT run on a Kaggle T4 (docs/sft_spec.md section 3). Override with --override key=value.
+run_name: sft_main
+output_root: runs
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+model_revision: null          # commit hash of the base model is recorded in resolved_config.yaml
+
+train_file: data/processed/train.jsonl
+val_file: data/processed/val.jsonl
+n_train: 30000                # placeholder: subsample size, set after data generation
+n_val_eval: 500
+subsample_seed: 0
+seed: 0
+
+max_length: 1024              # longest prompt is about 630 tokens
+epochs: 1
+max_steps: -1
+lr: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+per_device_batch_size: 4
+grad_accum: 4                 # effective batch size 16
+per_device_eval_batch_size: 8
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+gradient_checkpointing: false # set true if the T4 runs out of memory
+attn_implementation: sdpa
+logging_steps: 10
+eval_steps: 200
+save_steps: 500
+use_cpu: false

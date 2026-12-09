@@ -1,0 +1,36 @@
+# Tiny overfit test (docs/sft_spec.md section 3), sized for a 16 GB Mac: 32 records, 80 steps of
+# effective batch 4 (10 epochs). The first version (64 records, batch 4x4) ran out of memory
+# on a 16 GB M2 and swapped (decisions.md D-013).
+# Pass when train loss < 0.05 and greedy exact match on those 32 is 100%
+# (offline_eval with --data data/processed/train.jsonl --n 32 --subsample-seed 0 matches this subset).
+run_name: sft_overfit
+output_root: runs
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+
+train_file: data/processed/train.jsonl
+val_file: null                # no eval during the overfit test
+n_train: 32
+subsample_seed: 0
+seed: 0
+
+max_length: 1024
+epochs: 10
+max_steps: 80
+lr: 5.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+per_device_batch_size: 1
+grad_accum: 4
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0             # no dropout, so the data can be memorised
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+gradient_checkpointing: true
+attn_implementation: sdpa
+logging_steps: 5
+eval_steps: 0
+save_steps: 0
+use_cpu: false
