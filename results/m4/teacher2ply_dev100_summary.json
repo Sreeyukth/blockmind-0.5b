@@ -1,0 +1,31 @@
+{
+ "pieces_placed": {
+  "mean": 500.0,
+  "std": 0.0,
+  "ci95": 0.0,
+  "min": 500,
+  "median": 500.0,
+  "max": 500
+ },
+ "lines_cleared": {
+  "mean": 198.36,
+  "std": 0.7418894796396563,
+  "ci95": 0.14541033800937264,
+  "min": 196,
+  "median": 199.0,
+  "max": 199
+ },
+ "score": {
+  "mean": 22088.0,
+  "std": 421.72977129911044,
+  "ci95": 82.65903517462564,
+  "min": 21200,
+  "median": 22000.0,
+  "max": 23500
+ },
+ "game_over_rate": 0.0,
+ "invalid_action_rate": 0.0,
+ "n_games": 100,
+ "max_pieces": 500,
+ "agent": "heuristic-2ply"
+}

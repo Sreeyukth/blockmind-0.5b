@@ -136,7 +136,7 @@ def pick_device(device: str | None = None) -> str:
 
 
 def load_model_and_tokenizer(model_name: str, adapter: str | None = None, device: str | None = None,
-                             tokenizer_name: str | None = None):
+                             tokenizer_name: str | None = None, base_adapter: str | None = None):
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -148,6 +148,9 @@ def load_model_and_tokenizer(model_name: str, adapter: str | None = None, device
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"
     model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype, attn_implementation="sdpa")
+    if base_adapter:
+        # merge the base (e.g. SFT) adapter first; `adapter` is then applied on the merged model
+        model = PeftModel.from_pretrained(model, base_adapter).merge_and_unload()
     if adapter:
         model = PeftModel.from_pretrained(model, adapter)
     model.to(device).eval()
@@ -196,13 +199,13 @@ class HFGenerator:
 def run_offline_eval(model: str, data: str, adapter: str | None = None, n: int | None = None,
                      batch_size: int = 16, subsample_seed: int = 0, device: str | None = None,
                      max_new_tokens: int = 12, tokenizer_name: str | None = None,
-                     prompt_version: str = PROMPT_VERSION) -> dict:
+                     prompt_version: str = PROMPT_VERSION, base_adapter: str | None = None) -> dict:
     records = subsample(load_jsonl(data), n, subsample_seed)
-    mdl, tok, dev = load_model_and_tokenizer(model, adapter, device, tokenizer_name)
+    mdl, tok, dev = load_model_and_tokenizer(model, adapter, device, tokenizer_name, base_adapter)
     gen = HFGenerator(mdl, tok, dev, max_new_tokens, prompt_version)
     result = evaluate_records(records, gen, batch_size)
     result["config"] = {
-        "model": model, "adapter": adapter, "data": data, "n_requested": n,
+        "model": model, "adapter": adapter, "base_adapter": base_adapter, "data": data, "n_requested": n,
         "subsample_seed": subsample_seed, "batch_size": batch_size, "device": dev,
         "max_new_tokens": max_new_tokens, "prompt_version": prompt_version,
     }
@@ -213,6 +216,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Offline teacher-match evaluation")
     p.add_argument("--model", required=True)
     p.add_argument("--adapter", default=None)
+    p.add_argument("--base-adapter", default=None,
+                   help="adapter merged into the base model first; --adapter is applied on top of it")
     p.add_argument("--data", required=True)
     p.add_argument("--n", type=int, default=None, help="seeded subsample size (default: all)")
     p.add_argument("--batch-size", type=int, default=16)
@@ -224,7 +229,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     p.add_argument("--prompt-version", default=PROMPT_VERSION)
     ns = p.parse_args(argv)
     result = run_offline_eval(ns.model, ns.data, ns.adapter, ns.n, ns.batch_size, ns.subsample_seed,
-                              ns.device, ns.max_new_tokens, ns.tokenizer, ns.prompt_version)
+                              ns.device, ns.max_new_tokens, ns.tokenizer, ns.prompt_version, ns.base_adapter)
     out = Path(ns.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2) + "\n")

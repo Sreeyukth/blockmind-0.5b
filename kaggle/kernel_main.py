@@ -7,7 +7,7 @@ import os
 import subprocess
 import tarfile
 
-MODES = ["main_v2"]  # set by the push step before each submission
+MODES = ["m5_test"]  # set by the push step before each submission
 
 # One GPU only: Kaggle "T4 x2" + HF Trainer -> DataParallel crash (decisions.md D-014, D-015).
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"

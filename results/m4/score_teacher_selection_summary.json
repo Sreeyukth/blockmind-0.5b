@@ -1,0 +1,22 @@
+{
+ "selected_by": "highest mean score on confirm seeds 100100-100199 (D-024)",
+ "confirm": {
+  "score": 32680.0,
+  "lines": 194.17,
+  "game_over": 0.01,
+  "pieces": 497.25
+ },
+ "selected_weights": {
+  "tetris": 9.349,
+  "small_clear": -0.577,
+  "holes": 3.64,
+  "bumpiness": 0.111,
+  "aggregate_height": 0.06,
+  "well_blocked": 0.459,
+  "ready_rows": 0.234,
+  "danger": 2.507,
+  "safe_height": 8.0,
+  "well_column": 9
+ },
+ "note": "weights rounded to 3 decimals; these exact values were checked on DEV100 (32,719 score, 1 game over)"
+}

@@ -1,0 +1,216 @@
+{
+ "agents": [
+  {
+   "label": "random",
+   "name": "Random",
+   "n_games": 100,
+   "lines": {
+    "mean": 0.0,
+    "ci95": 0.0
+   },
+   "score": {
+    "mean": 0.0,
+    "ci95": 0.0
+   },
+   "pieces": {
+    "mean": 19.94,
+    "ci95": 0.6398251811237191
+   },
+   "game_over_rate": 1.0,
+   "invalid_action_rate": 0.0,
+   "four_line_clears_per_game": 0.0,
+   "points_per_line": 0.0,
+   "final_max_height": 20.0,
+   "final_holes": 67.46,
+   "parse_failures": null,
+   "decisions": null
+  },
+  {
+   "label": "heuristic-1ply-tuned",
+   "name": "Heuristic 1-ply (tuned)",
+   "n_games": 100,
+   "lines": {
+    "mean": 196.7,
+    "ci95": 0.4040643513105307
+   },
+   "score": {
+    "mean": 21858.0,
+    "ci95": 107.82423000420638
+   },
+   "pieces": {
+    "mean": 500.0,
+    "ci95": 0.0
+   },
+   "game_over_rate": 0.0,
+   "invalid_action_rate": 0.0,
+   "four_line_clears_per_game": 0.41,
+   "points_per_line": 111.12353838332486,
+   "final_max_height": 5.36,
+   "final_holes": 1.89,
+   "parse_failures": null,
+   "decisions": null
+  },
+  {
+   "label": "lines-teacher-2ply",
+   "name": "Lines teacher (2-ply heuristic)",
+   "n_games": 100,
+   "lines": {
+    "mean": 198.3,
+    "ci95": 0.15055045665822472
+   },
+   "score": {
+    "mean": 22033.0,
+    "ci95": 81.19487776947508
+   },
+   "pieces": {
+    "mean": 500.0,
+    "ci95": 0.0
+   },
+   "game_over_rate": 0.0,
+   "invalid_action_rate": 0.0,
+   "four_line_clears_per_game": 0.1,
+   "points_per_line": 111.1094301563288,
+   "final_max_height": 3.39,
+   "final_holes": 0.41,
+   "parse_failures": null,
+   "decisions": null
+  },
+  {
+   "label": "score-teacher-2ply",
+   "name": "Score teacher (2-ply)",
+   "n_games": 100,
+   "lines": {
+    "mean": 193.57,
+    "ci95": 3.2065330438964756
+   },
+   "score": {
+    "mean": 32302.0,
+    "ci95": 677.4060572035062
+   },
+   "pieces": {
+    "mean": 496.2,
+    "ci95": 7.410666431570105
+   },
+   "game_over_rate": 0.01,
+   "invalid_action_rate": 0.0,
+   "four_line_clears_per_game": 25.73,
+   "points_per_line": 166.87503228806116,
+   "final_max_height": 6.94,
+   "final_holes": 1.63,
+   "parse_failures": null,
+   "decisions": null
+  },
+  {
+   "label": "sft_main_v2",
+   "name": "BlockMind SFT (main)",
+   "n_games": 100,
+   "lines": {
+    "mean": 197.42,
+    "ci95": 0.3281815010021132
+   },
+   "score": {
+    "mean": 22676.0,
+    "ci95": 115.6938044322167
+   },
+   "pieces": {
+    "mean": 500.0,
+    "ci95": 0.0
+   },
+   "game_over_rate": 0.0,
+   "invalid_action_rate": 0.0,
+   "four_line_clears_per_game": 0.64,
+   "points_per_line": 114.86171613818256,
+   "final_max_height": 4.37,
+   "final_holes": 1.28,
+   "parse_failures": 0,
+   "decisions": 50000
+  },
+  {
+   "label": "sft_score",
+   "name": "BlockMind score-SFT",
+   "n_games": 100,
+   "lines": {
+    "mean": 166.17,
+    "ci95": 10.453878423704763
+   },
+   "score": {
+    "mean": 25376.0,
+    "ci95": 1620.980718572556
+   },
+   "pieces": {
+    "mean": 434.58,
+    "ci95": 24.632158058473074
+   },
+   "game_over_rate": 0.27,
+   "invalid_action_rate": 0.0,
+   "four_line_clears_per_game": 13.68,
+   "points_per_line": 152.71107901546608,
+   "final_max_height": 11.38,
+   "final_holes": 4.14,
+   "parse_failures": 0,
+   "decisions": 43458
+  }
+ ],
+ "paired": [
+  {
+   "a": "sft_main_v2",
+   "b": "lines-teacher-2ply",
+   "metric": "lines_cleared",
+   "mean_diff": -0.88,
+   "ci95": 0.36487599208498217,
+   "a_higher": 22,
+   "equal": 23,
+   "b_higher": 55
+  },
+  {
+   "a": "sft_main_v2",
+   "b": "lines-teacher-2ply",
+   "metric": "score",
+   "mean_diff": 643.0,
+   "ci95": 145.1791197658947,
+   "a_higher": 81,
+   "equal": 4,
+   "b_higher": 15
+  },
+  {
+   "a": "sft_score",
+   "b": "score-teacher-2ply",
+   "metric": "lines_cleared",
+   "mean_diff": -27.4,
+   "ci95": 11.121786806084712,
+   "a_higher": 28,
+   "equal": 6,
+   "b_higher": 66
+  },
+  {
+   "a": "sft_score",
+   "b": "score-teacher-2ply",
+   "metric": "score",
+   "mean_diff": -6926.0,
+   "ci95": 1790.3559249445345,
+   "a_higher": 10,
+   "equal": 0,
+   "b_higher": 90
+  },
+  {
+   "a": "sft_score",
+   "b": "sft_main_v2",
+   "metric": "lines_cleared",
+   "mean_diff": -31.25,
+   "ci95": 10.397957020492054,
+   "a_higher": 7,
+   "equal": 4,
+   "b_higher": 89
+  },
+  {
+   "a": "sft_score",
+   "b": "sft_main_v2",
+   "metric": "score",
+   "mean_diff": 2700.0,
+   "ci95": 1642.5548431635393,
+   "a_higher": 78,
+   "equal": 0,
+   "b_higher": 22
+  }
+ ]
+}

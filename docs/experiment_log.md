@@ -15,3 +15,12 @@ GPU hours used so far: **0 / 20**.
 | 2026-12-08 | M3 | Kaggle T4 #3: overfit + pilot (notebook v3, D-016) | MODES=[overfit, pilot] | ~0.35 h | overfit 81% exact; pilot val exact 9.2% < piece-prior 13%; main on hold (D-017) |
 | 2026-12-08 | M3 | Kaggle T4 #4: prompt A/B pilots (notebook v4, D-018) | MODES=[pilot_v2, pilot_v1long] | ~1.6 h | v2 exact 49.6%, regret 2.11; v1 11.4% (flat); main on v2 (D-019) |
 | 2026-12-09 | M3 | Kaggle T4 #5: main SFT on prompt-v2 (notebook v5, D-019) | MODES=[main_v2] | 6.49 h | val exact 70.4%, regret 0.85; DEV 197.4 lines, 0 game over (D-020) |
+| 2026-12-09 | M4 | Reward-design CPU experiments (headroom, MC agents, horizon sweep) | scratch scripts on `blockmind.rl.rollout` | 0 h | 20-piece reward exploitable; horizon 3 chosen (D-021) |
+| 2026-12-09 | M4 | GRPO smoke test on Mac (real SFT adapter, 2 steps) | `python -m blockmind.rl.grpo --override steps=2 ...` | 0 h | valid 1.0, all groups with signal; pipeline OK (D-021) |
+| 2026-12-09 | M4 | Kaggle T4 #6: GRPO pilot+main+eval (notebook v6) | MODES=[grpo_pilot, grpo_main, grpo_eval] | ~0.27 h | out of memory at step 1; main skipped by gate (D-022) |
+| 2026-12-09 | M4 | Kaggle T4 #7: GRPO pilot+main+eval (notebook v7, D-022) | MODES=[grpo_pilot, grpo_main, grpo_eval] | 1.97 h | val exact 70.6%, regret 0.838; DEV50 193.7 lines, 2 game over vs SFT 197.5 / 0; no gain (D-023) |
+| 2026-12-10 | M4 | Score-seeking teacher: tuning on TUNE (49 candidates) + DEV100 check (CPU) | `ScoreAgent` scratch tuner | 0 h | DEV100 score 32,719 vs SFT 22,708, 1 game over; GO (D-024) |
+| 2026-12-10 | M4 | Score-teacher demonstrations: 240 own-play + 80 lines-driven train seeds, 30 val seeds (CPU) | `python -m blockmind.data.generate --teacher score2ply ...` | 0 h | 59,733 train / 5,639 val, 0 invalid (D-025) |
+| 2026-12-10 | M4 | Kaggle T4 #8: continued SFT on score teacher (notebook v8, D-025) | MODES=[score_sft] | 3.0 h | score_val exact 62.8%→67.2%; DEV50 score 26,836 vs 22,738, but 10/50 game over (D-026) |
+| 2026-12-11 | M5 | Baselines on the first 100 TEST_SEEDS (CPU) | `python -m blockmind.experiments.run_m5_baselines --allow-test-seeds` | 0 h | lines teacher 198.3 / 22,033; score teacher 193.6 / 32,302 (D-028) |
+| 2026-12-11 | M5 | Kaggle T4 #9: final test of SFT main v2 + score SFT, 100 TEST_SEEDS (notebook v9, D-027) | MODES=[m5_test] | 2.37 h | SFT 197.4 lines, 22,676, 0 lost; score SFT 166.2 lines, 25,376, 27 lost (D-028) |

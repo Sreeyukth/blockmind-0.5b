@@ -21,6 +21,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", required=True, help="HF model id or local path")
     ap.add_argument("--adapter", default=None, help="PEFT/LoRA adapter directory")
+    ap.add_argument("--base-adapter", default=None,
+                    help="adapter merged into the base model first (e.g. SFT); --adapter is applied on top")
     ap.add_argument("--seed-set", default="DEV_SEEDS", choices=sorted(SEED_SETS))
     ap.add_argument("--n", type=int, default=100, help="use the first N seeds of the set")
     ap.add_argument("--max-pieces", type=int, default=500)
@@ -56,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     policy = HFPolicy(
         args.model,
         adapter_path=args.adapter,
+        base_adapter_path=args.base_adapter,
         device=args.device,
         dtype=args.dtype,
         max_new_tokens=args.max_new_tokens,
@@ -77,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     report.summary["run"] = {
         "model": args.model,
         "adapter": args.adapter,
+        "base_adapter": args.base_adapter,
         "seed_set": args.seed_set,
         "n": len(seeds),
         "batch_size": args.batch_size,

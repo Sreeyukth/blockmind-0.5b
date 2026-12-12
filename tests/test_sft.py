@@ -254,3 +254,30 @@ def test_prompt_v2_tokenizes_with_reply_only_labels(tokenizer, records):
     assert sft.load_config(None, ["prompt_version=prompt-v2"]).prompt_version == "prompt-v2"
     with pytest.raises(ValueError):
         sft.load_config(None, ["prompt_version=prompt-v3"])
+
+
+def test_init_adapter_continues_from_existing_weights(tmp_path, tiny_model_dir, records):
+    """init_adapter loads the given LoRA (trainable) instead of a fresh one, and training moves it (D-025)."""
+    from safetensors.torch import load_file
+
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    first = _train(tmp_path / "a", tiny_model_dir, records)
+    w0 = load_file(next((first / "adapter").glob("adapter_model.*")))
+    # a fresh LoRA starts with lora_B == 0; the loaded one has trained (non-zero) lora_B
+    assert any(v.abs().sum() > 0 for k, v in w0.items() if "lora_B" in k)
+
+    cfg = sft.SFTConfig(model_name=str(tiny_model_dir), init_adapter=str(first / "adapter"))
+    tok = sft.load_tokenizer(str(tiny_model_dir))
+    model, _ = sft.build_model(cfg, tok)
+    loaded = {k: v for k, v in model.state_dict().items() if "lora_B" in k}
+    assert loaded and all(p.requires_grad for n, p in model.named_parameters() if "lora_" in n)
+    saved_b = {k: v for k, v in w0.items() if "lora_B" in k}
+    for k, v in saved_b.items():
+        match = [lv for lk, lv in loaded.items() if lk.replace(".default", "").endswith(k.split("base_model.model.", 1)[-1])]
+        assert match and match[0].float().allclose(v.float())
+
+    second = _train(tmp_path / "b", tiny_model_dir, records, init_adapter=str(first / "adapter"))
+    w1 = load_file(next((second / "adapter").glob("adapter_model.*")))
+    assert set(w1) == set(w0)
+    assert any(not w1[k].allclose(w0[k]) for k in w0)

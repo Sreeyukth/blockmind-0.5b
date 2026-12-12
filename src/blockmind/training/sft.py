@@ -84,6 +84,9 @@ class SFTConfig:
         default_factory=lambda: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
     )
     gradient_checkpointing: bool = False
+    # Continue training an existing LoRA adapter instead of starting a fresh one (D-025). Its own
+    # LoRA settings (r, alpha, targets) are used; the lora_* fields above are then ignored.
+    init_adapter: str | None = None
     attn_implementation: str = "sdpa"
     logging_steps: int = 10
     eval_steps: int = 200  # <= 0 disables periodic eval (final eval still runs if val_file is set)
@@ -255,6 +258,11 @@ def build_model(cfg: SFTConfig, tokenizer):
     if cfg.gradient_checkpointing:
         model.config.use_cache = False
         model.enable_input_require_grads()  # needed so checkpointed LoRA layers get gradients
+    if cfg.init_adapter:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, cfg.init_adapter, is_trainable=True)
+        return model, commit
     lora = LoraConfig(
         r=cfg.lora_r,
         lora_alpha=cfg.lora_alpha,

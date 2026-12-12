@@ -1,0 +1,116 @@
+{
+ "procedure": {
+  "search_seeds": "100000-100047",
+  "confirm_seeds": "100100-100199",
+  "candidates": 49,
+  "max_pieces": 500,
+  "objective": "mean score",
+  "rng_seed": 0
+ },
+ "top": [
+  {
+   "weights": {
+    "tetris": 13.98111328326827,
+    "small_clear": -0.6202674083013913,
+    "holes": 6.8918477065058905,
+    "bumpiness": 0.23538375124163,
+    "aggregate_height": 0.0356546390049331,
+    "well_blocked": 2.3808776043494446,
+    "ready_rows": 0.5177464037818286,
+    "danger": 7.276290080177467,
+    "safe_height": 10.0,
+    "well_column": 9
+   },
+   "search": {
+    "score": 32922.916666666664,
+    "lines": 191.22916666666666,
+    "game_over": 0.020833333333333332,
+    "pieces": 492.6666666666667
+   },
+   "confirm": {
+    "score": 31895.0,
+    "lines": 185.84,
+    "game_over": 0.07,
+    "pieces": 482.16
+   }
+  },
+  {
+   "weights": {
+    "tetris": 13.457386059827112,
+    "small_clear": -1.1777434445024229,
+    "holes": 7.622619680136482,
+    "bumpiness": 0.2668746803068683,
+    "aggregate_height": 0.03789067542095822,
+    "well_blocked": 1.7497191305486708,
+    "ready_rows": 0.42176268030935793,
+    "danger": 5.575681462672189,
+    "safe_height": 12.0,
+    "well_column": 9
+   },
+   "search": {
+    "score": 32764.583333333332,
+    "lines": 178.47916666666666,
+    "game_over": 0.125,
+    "pieces": 465.0
+   },
+   "confirm": {
+    "score": 31626.0,
+    "lines": 174.93,
+    "game_over": 0.17,
+    "pieces": 457.43
+   }
+  },
+  {
+   "weights": {
+    "tetris": 7.230273994128488,
+    "small_clear": -1.3394535633491842,
+    "holes": 5.305938303656094,
+    "bumpiness": 0.25850459825881067,
+    "aggregate_height": 0.04378774982013814,
+    "well_blocked": 1.4524268493161736,
+    "ready_rows": 0.48871372979856004,
+    "danger": 2.9585376274262005,
+    "safe_height": 9.0,
+    "well_column": 9
+   },
+   "search": {
+    "score": 32750.0,
+    "lines": 190.85416666666666,
+    "game_over": 0.08333333333333333,
+    "pieces": 494.3125
+   },
+   "confirm": {
+    "score": 32052.0,
+    "lines": 188.69,
+    "game_over": 0.08,
+    "pieces": 489.77
+   }
+  },
+  {
+   "weights": {
+    "tetris": 9.348868953506281,
+    "small_clear": -0.5765768782731543,
+    "holes": 3.6397024733100465,
+    "bumpiness": 0.11090171608980602,
+    "aggregate_height": 0.0597541220859816,
+    "well_blocked": 0.45861414259204514,
+    "ready_rows": 0.23428693285793065,
+    "danger": 2.5068762033110366,
+    "safe_height": 8.0,
+    "well_column": 9
+   },
+   "search": {
+    "score": 32733.333333333332,
+    "lines": 195.79166666666666,
+    "game_over": 0.0,
+    "pieces": 500.0
+   },
+   "confirm": {
+    "score": 32680.0,
+    "lines": 194.17,
+    "game_over": 0.01,
+    "pieces": 497.25
+   }
+  }
+ ]
+}

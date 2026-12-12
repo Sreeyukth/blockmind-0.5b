@@ -103,6 +103,9 @@ class HFPolicy:
     Decoding is greedy with the generation-config sampling knobs and repetition penalty
     overridden to neutral values (Qwen's default generation config sets repetition_penalty=1.05,
     which would make decoding differ from the SFT objective).
+
+    `base_adapter_path` (optional) is merged into the base weights before `adapter_path` is applied,
+    reproducing a two-stage stack (SFT adapter merged, then a second adapter trained on top).
     """
 
     def __init__(
@@ -115,6 +118,7 @@ class HFPolicy:
         batch_size: int | None = None,
         merge_adapter: bool = False,
         prompt_version: str = PROMPT_VERSION,
+        base_adapter_path: str | None = None,
     ) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -132,6 +136,13 @@ class HFPolicy:
         self.tokenizer = tok
 
         model = AutoModelForCausalLM.from_pretrained(model_name_or_path, dtype=self.dtype)
+        if base_adapter_path is not None:
+            # Stacked policy: the base (e.g. SFT) adapter is merged into the weights first, then the
+            # second adapter (e.g. GRPO, trained on the merged model) is applied on top.
+            from peft import PeftModel
+
+            model = PeftModel.from_pretrained(model, base_adapter_path)
+            model = model.merge_and_unload()
         if adapter_path is not None:
             from peft import PeftModel
 
@@ -144,6 +155,8 @@ class HFPolicy:
         self._torch = torch
 
         self.name = f"hf:{model_name_or_path}"
+        if base_adapter_path is not None:
+            self.name += f"+sft:{os.path.basename(os.path.normpath(base_adapter_path))}"
         if adapter_path is not None:
             self.name += f"+lora:{os.path.basename(os.path.normpath(adapter_path))}"
 

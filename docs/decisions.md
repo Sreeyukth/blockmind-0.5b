@@ -389,3 +389,275 @@ On `DEV_SEEDS`, 1,000 games each, with a 500-piece horizon:
 - **Caveat:** this is prompt-v2, where each action's outcome is given
   (D-018).
 - **Next:** a 5,000-piece horizon check, then M4 (GRPO) from this adapter.
+
+## D-021: GRPO design, reward chosen by CPU experiments; custom loop; unscaled advantages (2026-12-09, M4)
+
+- **Headroom check** (150 states from seeds 1,900,000–1,900,005; every legal
+  action scored by a 20-piece rollout with identical future pieces):
+  - The 2-ply teacher's choice is the reward argmax in only 16% of states,
+    with a mean gap of 2.4 single clears.
+  - So a rollout reward does rank actions differently from the teacher.
+- **Is higher reward better play?** Tested with an agent that takes the
+  argmax of the reward averaged over 3–4 random futures. The futures reshuffle
+  the rest of the current bag behind the visible next piece and reseed the
+  RNG, so they do not peek at the real future. Continuation: 1-ply tuned.
+  Games: 8 DEV games.
+  - **Score over 20 pieces, no terminal term:** the agent tops out in every
+    game, at about 92 of 300 pieces with 27 holes on average. Teacher: 0
+    top-outs, 0.3 holes. The reward is exploitable: it ignores the board
+    left behind.
+  - **Adding the tuned heuristic value of the final board, horizon 20:**
+    still tops out in every game (about 60–80 pieces).
+  - **Cause:** the continuation repairs most moves within 20 pieces, so
+    candidates nearly tie and sampling noise picks among them. The agent
+    keeps making slightly bad moves on the strength of repairs it never
+    makes.
+  - **Horizon sweep** (lines + terminal value, 200 pieces, 8 games):
+
+    | Horizon | Score | Lines | Top-outs | Mean holes |
+    |---|---|---|---|---|
+    | 0 (= 1-ply) | 8,700 | 76.4 | 0 | 1.61 |
+    | 1 | 8,662 | 78.6 | 0 | 0.31 |
+    | 3 | 9,012 | 77.8 | 0 | 1.13 |
+    | 6 | 8,700 | 72.4 | 0 | 9.64 |
+    | Teacher | 8,650 | 78.5 | 0 | 0.31 |
+
+- **Reward chosen:**
+  - w_lines × (lines over the candidate move plus a 3-piece 1-ply rollout),
+    minus the tuned heuristic penalty on the final board (holes, aggregate
+    height, bumpiness), minus 20 for a top-out.
+  - Invalid replies get −20.
+  - The weights are the tuned heuristic weights (D-008); no new constants.
+  - Expected effect: move the SFT policy (70% teacher match) toward
+    teacher-level or slightly better decisions. A large gain over the
+    teacher is not expected.
+- **Implementation:** a custom PyTorch + PEFT loop (`blockmind.rl.grpo`),
+  not TRL, for the reasons in `docs/grpo_spec.md` §1.
+  - The SFT adapter is merged into the base weights and a fresh LoRA is
+    trained on top. `disable_adapter()` is the reference policy.
+  - Evaluation stacks the adapters (`--base-adapter` plus `--adapter`).
+- **Unscaled advantages:** in the Mac smoke run, a reward gap of 0.16
+  inside a group became an advantage of +2.6 under std normalisation.
+  Rewards are in meaningful heuristic units, so the default is
+  `scale_rewards: false` (advantage = r − group mean).
+- **Mac smoke test** (real SFT adapter, 2 steps, 2 states × 8 samples):
+  - Valid rate 1.0; every group had signal; 2.5–3.5 distinct actions per
+    group.
+  - KL 0 at step 1 and 2e-5 at step 2.
+  - Grad norm 0.56–0.77.
+  - The eval rows ran at the start and the end.
+
+## D-022: GRPO Kaggle run #1 ran out of memory; gradient checkpointing and a smaller state pool (2026-12-09, M4)
+
+- **What happened** (notebook v6: grpo_pilot, then grpo_main, then
+  grpo_eval):
+  - The SFT adapter was found.
+  - The state pool (200 seeds, 8,305 states) took 835 s to build on CPU.
+  - The step-0 eval ran: reward −26.25, valid 1.00, teacher match 0.70 on
+    64 held-out states.
+  - Step 1 then ran out of memory in the training forward pass, at 14.36 of
+    14.56 GiB.
+  - The health gate correctly skipped grpo_main, so grpo_eval had nothing to
+    evaluate.
+  - GPU time was about 0.27 h.
+- **Cause:** a micro-batch of 4 sequences of about 1,000–1,300 tokens with
+  fp32 weights and full activations, plus allocator buffers left over from
+  sampling 32 sequences. The SFT run with the same inputs already peaked at
+  12.5 GB.
+- **Fix:**
+  - `gradient_checkpointing: true`.
+  - `use_cache=True` is passed explicitly to `generate`, because
+    checkpointing sets `config.use_cache=False`, which would make sampling
+    recompute the whole prompt for every token.
+  - `torch.cuda.empty_cache()` after sampling.
+  - `n_seeds: 30` (about 1,250 states, enough for 240 steps × 4 states).
+  - A test runs the tiny end-to-end GRPO loop with checkpointing on.
+
+## D-023: GRPO run #2 completed; it did not beat SFT, so SFT main v2 goes to M5 (2026-12-09, M4)
+
+- **Run** (notebook v7, D-022 fixes): grpo_pilot (30 steps), then grpo_main
+  (240 steps; the health gate passed), then grpo_eval. Peak GPU memory was
+  5.0 GiB. GPU time was 1.97 h (pilot 0.22, main 1.01, eval 0.74).
+- **Results** (details in `results/m4/grpo_summary.md`):
+  - **val500:** exact match 70.6% vs SFT 70.4%; regret 0.838 vs 0.85. This
+    is within noise.
+  - **DEV, same 50 seeds:** 193.7 lines vs 197.5; score 21,804 vs 22,738;
+    2 game-overs vs 0. GRPO scored lower on 39 of 50 seeds.
+  - **Eval reward on 64 held-out states:** flat (−26.25 → −26.37).
+- **Reading:**
+  - Training reward rose from −38.5 to −30.8, but the held-out reward did
+    not move.
+  - Groups with reward variance fell from 78% to 27%, and distinct actions
+    per group from 2.6 to 1.4.
+  - So the policy mostly sharpened on its own preferred moves (entropy
+    halved). It did not find better ones.
+  - Slightly higher stacks and more holes in games fit the 3-piece reward
+    being shorter-sighted than the 2-ply teacher the SFT model imitates.
+- **Two non-finite gradient steps** (40 and 151) were skipped by the fp16
+  GradScaler; the weights were unaffected.
+- **Decision:**
+  - SFT main v2 is the model for M5.
+  - The GRPO adapter is reported as a negative result. It can be included
+    in M5 as a secondary comparison if the budget allows.
+  - No further GRPO tuning runs. About 8.9 of the 20 GPU hours remain, and
+    M5 is the priority.
+
+## D-024: Score-seeking teacher passes the go/no-go check (2026-12-10, M4)
+
+- **Why:**
+  - On 500-piece games, lines are capped at 200 (2,000 cells / 10).
+    SFT clears 197.5, so lines cannot show further gains.
+  - Score can: the model averages about 115 points per line, mostly single
+    clears, while a 4-line clear pays 200 per line.
+  - The GRPO reward (D-021) also penalised the tall stacks that 4-line
+    clears need.
+- **Agent:** `blockmind.agents.score_agent.ScoreAgent`.
+  - 2-ply on the visible next piece, the same search as the current
+    teacher.
+  - Keeps column 9 as a well and stacks the other nine columns flat.
+  - Pays `tetris` for a 4-line clear and `small_clear × lines` (negative)
+    for 1–3 lines.
+  - Quadratic height penalty above `safe_height`.
+  - Tests: `tests/test_score_agent.py` checks values against an independent
+    reference built from `simulate()`, plus behaviour.
+- **Tuning** on TUNE_SEEDS (random search, 49 candidates, 500 pieces,
+  objective mean score):
+  - 100000–100047 for the search; the top 4 were confirmed on 100100–100199.
+  - Selected candidate 17: confirm score 32,680, 1% game over. Weights are in
+    `results/m4/score_teacher_summary.md`.
+- **DEV check** (500 pieces):
+  - DEV100 score 32,719 vs SFT 22,708 and the lines teacher 22,088.
+  - Higher than SFT on 99 of 100 seeds; 1 game over in 100.
+  - DEV50: 32,400 vs SFT 22,738.
+- **Move agreement with the lines teacher:** 65–74%. It clears 24.4 times
+  4 lines per game, against 0.1 for the lines teacher.
+- **Decision:**
+  - Go to step 2: build training data from this teacher on DATA_TRAIN seeds
+    (CPU), then a short GPU run (DPO or continued SFT) from the SFT adapter.
+  - The M4 comparison metric becomes **score** on DEV50, with lines and game
+    over reported alongside.
+  - GPU budget: about 8.9 h left; M5 needs about 3 h.
+
+## D-025: Score-teacher data and continued SFT run (2026-12-10, M4)
+
+- **Data** (CPU, `blockmind.data.generate --teacher score2ply`):
+  - Weights from `results/m4/score_teacher_selection_summary.json`, rounded
+    to 3 decimals; exactly the DEV-checked teacher.
+  - 200 pieces per game; ε = 0.05 random moves.
+  - **Own-play states:** DATA_TRAIN seeds 1,100,000–1,100,239, played by the
+    score teacher. 44,067 records. 66 of 240 games topped out, because a
+    random move is often fatal on the tall stacks this teacher builds.
+  - **SFT-like states:** DATA_TRAIN seeds 1,200,000–1,200,079, played by the
+    lines teacher (`--behaviour lines2ply`) and labelled by the score
+    teacher. 15,840 records. These cover the boards the current SFT model
+    reaches, so the model learns to switch style from there.
+  - **Val:** DATA_VAL seeds 3,010,000–3,010,029, own play. 5,639 records.
+  - Dropped 70 train and 4 val states with no survivable move (label value
+    ≤ −1e5). 104 cross-file duplicates were removed.
+  - Final: `data/processed/score_train.jsonl` (59,733) and `score_val.jsonl`
+    (5,639). `blockmind.data.validate`: 0 invalid, 0 duplicates; 58 val states
+    also appear in train (1%).
+  - prompt-v2 length: mean 950 tokens, max 1,324 in a 2,000-record sample;
+    nothing exceeds max_length 1408.
+- **Training:**
+  - Why continued SFT rather than DPO: the score teacher changes about a
+    third of moves, which is a new style rather than a small correction.
+    SFT already copied the lines teacher to teacher-level play (D-020).
+  - New `SFTConfig.init_adapter` loads the prompt-v2 SFT adapter as a
+    trainable LoRA, tested in `tests/test_sft.py`.
+  - Kaggle mode `score_sft`: 1,500 steps × 16 = 24,000 records, lr 3e-4
+    cosine, eval every 375 steps. About 1.9 h of training.
+- **Evaluation in the same session:**
+  - The starting adapter on score_val500 (baseline).
+  - The new adapter on score_val500 and on the old val500.
+  - 50 DEV games (500 pieces), seeds 200000–200049, comparable to the SFT
+    (22,738) and GRPO results.
+- **Expected GPU time:** about 2.5–2.8 h. Total so far is about 11.1 h.
+
+## D-026: Score-SFT result: +18% score, but 20% game-over (2026-12-10, M4)
+
+- **Run:** notebook v8, mode `score_sft`. It completed; GPU time was 3.0 h
+  (training 2.24 h, evals 0.76 h).
+- **Offline, score_val500:** exact match 62.8% → 67.2%; regret 4.09 →
+  3.12. The model moved toward the score teacher, but it is still well
+  short of a perfect copy.
+- **DEV50** (same seeds as SFT and GRPO): see
+  `results/m4/sft_score_summary.md`.
+
+  | Metric | SFT main v2 | Score SFT | Change |
+  |---|---|---|---|
+  | Score | 22,738 | 26,836 | +18%; higher on 43 of 50 seeds |
+  | Lines | 197.5 | 177.9 | |
+  | Pieces | 500 | 463.4 | |
+  | Game over | 0 / 50 | 10 / 50 | |
+
+- **Reading:**
+  - The model learned the style: score per line rose from 115 to 151, and
+    its final stacks are taller (max height 10.6 vs 4.4).
+  - It does not execute the style as safely as the teacher, which lost 1
+    game in 50. A teacher that keeps stacks around height 8–10 leaves
+    little room for the model's imitation errors.
+  - The plan's primary metrics now disagree: score is better; lines,
+    survival and game-over rate are worse.
+- **GPU used:** about 14.1 of 20 h; about 5.9 h remain.
+- **Next:** no further training. A safer teacher plus retraining (about
+  3 h) and M5 do not both fit the remaining budget with a margin. Which
+  model(s) go to M5 is the user's decision.
+
+## D-027: M5 final evaluation protocol (2026-12-11, M5)
+
+- **Choice (user, 2026-12-11):** option A. Both models go to the final
+  test: SFT main v2 (the main result) and score SFT (secondary, higher
+  score but less safe on DEV).
+- **Games:** the first 100 `TEST_SEEDS` (9,000,000–9,000,099), 500
+  pieces each. TEST seeds are used here for the first time. Nothing is
+  selected or tuned on these results.
+- **Protocol (same for both models):** LoRA merged into the base model,
+  fp16, greedy decoding, prompt-v2, 64 games in flight. SFT main v2 was
+  evaluated on DEV without merging (D-020), so on TEST it uses the same
+  merged path as score SFT.
+- **Order:** SFT main v2 first. If the Kaggle session is cut short, the
+  main result is already written.
+- **Baselines (CPU, same 100 seeds):** random, 1-ply and 2-ply tuned
+  heuristics (the lines teacher), and the score teacher (D-024).
+- **Estimate:** about 2.9 GPU h (about 9.5 decisions/s, about 96,000
+  decisions); about 5.9 h remain before the run.
+- **Integrity check:** the score adapter downloaded from Kaggle run #8
+  reproduces that run's DEV moves exactly on seeds 200000–200001.
+
+## D-028: M5 final test results (2026-12-11, M5)
+
+- **Run:** Kaggle notebook v9, mode `m5_test`; it completed. GPU time was
+  2.37 h (SFT main v2 1.25 h, score SFT 1.13 h), under the 2.9 h
+  estimate. No reply failed to parse (0 of 50,000 and 0 of 43,458
+  decisions).
+- **Integrity:** `m5_report` replays every game from its recorded
+  actions. Replayed lines, score and pieces match all 600 records.
+- **Results**, first 100 `TEST_SEEDS`, 500 pieces
+  (`results/m5/m5_summary.md`, `results/m5/m5_results.svg`):
+
+  | Agent | Lines | Score | Game over |
+  |---|---|---|---|
+  | Lines teacher (2-ply) | 198.3 ± 0.2 | 22,033 ± 81 | 0% |
+  | Score teacher (2-ply) | 193.6 ± 3.2 | 32,302 ± 677 | 1% |
+  | **BlockMind SFT (main)** | 197.4 ± 0.3 | 22,676 ± 116 | 0% |
+  | BlockMind score-SFT | 166.2 ± 10.5 | 25,376 ± 1,621 | 27% |
+
+- **Main result (SFT main v2):**
+  - It survives every game.
+  - It clears 0.9 ± 0.4 fewer lines than its teacher.
+  - It scores 643 ± 145 more points than its teacher, with a higher score
+    on 81 of 100 seeds. It makes slightly more multi-line clears
+    (115 vs 111 points per line).
+  - Its DEV result (197.5 lines, 0 game over) held on TEST.
+- **Score SFT:**
+  - It scores 2,700 ± 1,643 more than SFT, with a higher score on 78 of
+    100 seeds.
+  - It loses 27 of 100 games (DEV: 10 of 50) and clears 31 fewer lines.
+  - In the 73 games it survives, it averages 29,649 points and 194 lines.
+  - It stays 6,926 points below its own teacher.
+  - On the plan's primary metrics (§7), it trades lines and survival for
+    score. It is reported as a secondary, higher-variance model.
+- **Not changed:** no model, prompt or setting was changed after these
+  results. TEST seeds 9,000,100 and above are unused.
+- **GPU used:** about 16.5 of 20 h.
