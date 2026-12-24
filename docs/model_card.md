@@ -18,7 +18,7 @@ There are two adapters:
 
 | Adapter | What it learned from | Use it when |
 |---|---|---|
-| **`sft_main_v2`** (main) | A lines-clearing 2-ply teacher | You want safe, steady play. It survived all 100 test games. |
+| **`sft_main_v2`** (main) | A lines-clearing 2-ply teacher | You want safe, steady play. It survived all 100 test games of 500 pieces, and 39 of 40 of 1,000 pieces. |
 | `sft_score` (secondary) | `sft_main_v2`, further trained on a score-seeking teacher | You want a higher average score and accept that about 1 game in 4 is lost. |
 
 On 100 held-out test games, `sft_main_v2` played as well as its teacher
@@ -190,6 +190,26 @@ In 500 pieces the most lines possible is 200.
   - mean regret 0.85 in teacher-value units;
   - 74.8% of choices tie the teacher's best value.
 
+### Long games (D-029, D-030)
+
+A second test used 40 further TEST seeds (9,000,100–9,000,139) and 1,000
+pieces, so at most 400 lines. Only `sft_main_v2` was run, with the same
+protocol. All 200 games replay exactly from their recorded moves
+([results/m5_long/m5_summary.md](../results/m5_long/m5_summary.md)).
+
+| Agent | Lines (± 95% CI) | Score (± 95% CI) | Games lost |
+|---|---|---|---|
+| Heuristic 1-ply (tuned) | 396.3 ± 0.7 | 44,128 ± 225 | 0 / 40 |
+| Lines teacher (2-ply) | 397.9 ± 0.4 | 44,442 ± 175 | 0 / 40 |
+| Score teacher (2-ply) | 374.0 ± 23.6 | 62,842 ± 4,216 | 3 / 40 |
+| **BlockMind `sft_main_v2`** | **392.9 ± 9.2** | **45,532 ± 1,099** | **1 / 40** |
+
+`sft_main_v2` lost one game (it topped out after 563 pieces), on a seed
+where both heuristics cleared about 397 lines. In the other 39 games it
+averaged 397.7 lines, 0.2 below its teacher. It scored more than the
+teacher on 36 of 40 seeds. There were 0 parse failures in 39,563
+decisions.
+
 Chart: [results/m5/m5_results.svg](../results/m5/m5_results.svg). Sample
 boards: [results/m5/sample_trajectories.txt](../results/m5/sample_trajectories.txt).
 
@@ -208,9 +228,11 @@ boards: [results/m5/sample_trajectories.txt](../results/m5/sample_trajectories.t
   but executes it less safely than its teacher: 27% lost games against
   1%. Small imitation errors are costly when the stack is kept high.
 - **Narrow conditions.** It was tested only with rules-v1, a 10 × 20
-  board, 500-piece games and prompt-v2. Longer games were not tested;
-  over 5,000 pieces even the tuned 1-ply heuristic loses 13.5% of games,
-  while the 2-ply teacher loses none.
+  board and prompt-v2, in games of 500 and 1,000 pieces. Over 1,000
+  pieces it lost 1 of 40 games where both heuristics lost none, so it
+  is less reliably safe than the heuristics over long games. Nothing
+  longer was tested. Over 5,000 pieces even the tuned 1-ply heuristic
+  loses 13.5% of games, while the 2-ply teacher loses none.
 - **Slow.** About 10 decisions per second on a T4 with 64 games in
   flight, so 100 games of 500 pieces took about 1.25 GPU hours.
 - **Sample size.** 100 test games per agent. The confidence intervals
@@ -235,14 +257,15 @@ boards: [results/m5/sample_trajectories.txt](../results/m5/sample_trajectories.t
 
 - **Code:** [github.com/Sreeyukth/blockmind-0.5b](https://github.com/Sreeyukth/blockmind-0.5b),
   at the commit that contains this card. Run
-  `uv sync`, then `uv run pytest` (607 tests).
+  `uv sync`, then `uv run pytest` (611 tests).
 - **Library versions (Kaggle):** torch 2.11.0+cu130, transformers 5.26.0,
   peft 0.22.0, accelerate 1.16.0, Python 3.13.
 - **Seeds:** all seed sets are fixed in `src/blockmind/seeds.py`. Data
   generation, subsampling and training use seed 0.
 - **Commands:**
   - Training: `kaggle/run_sft.sh main_v2` and `kaggle/run_sft.sh score_sft`.
-  - Final test: `kaggle/run_sft.sh m5_test`.
+  - Final test: `kaggle/run_sft.sh m5_test`; long games:
+    `kaggle/run_sft.sh m5_long`.
   - Baselines: `python -m blockmind.experiments.run_m5_baselines --allow-test-seeds`.
   - Report: `python -m blockmind.experiments.m5_report`.
 - **Every decision and run** is logged in
@@ -256,12 +279,14 @@ boards: [results/m5/sample_trajectories.txt](../results/m5/sample_trajectories.t
     has the correct `prompt-v2`. The bug is fixed for future runs.
   - GPU training is not bit-for-bit deterministic. A retrain should land
     close to these numbers, not exactly on them.
-  - Evaluation with fixed weights is deterministic: the score adapter
-    downloaded from Kaggle reproduced that run's moves exactly on a
-    local CPU.
+  - Decoding is greedy, so evaluation is deterministic on given hardware.
+    Across hardware it is close but not exact. Replaying 40 recorded DEV
+    moves on a CPU in fp32 (the GPU runs used fp16), `sft_main_v2` chose
+    the same move 40 of 40 times and `sft_score` 39 of 40.
 
 ## Compute
 
-About 16.5 GPU hours on Kaggle T4s across the whole project, including
+About 17.5 GPU hours on Kaggle T4s across the whole project, including
 pilots, failed runs and evaluation (budget 20 h). The two released
-adapters cost 6.5 h and 3.0 h; the final test cost 2.4 h.
+adapters cost 6.5 h and 3.0 h; the final test cost 2.4 h and the
+long-game test 1.0 h.

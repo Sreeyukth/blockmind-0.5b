@@ -24,7 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base-adapter", default=None,
                     help="adapter merged into the base model first (e.g. SFT); --adapter is applied on top")
     ap.add_argument("--seed-set", default="DEV_SEEDS", choices=sorted(SEED_SETS))
-    ap.add_argument("--n", type=int, default=100, help="use the first N seeds of the set")
+    ap.add_argument("--n", type=int, default=100, help="use N seeds of the set, starting at --seed-offset")
+    ap.add_argument("--seed-offset", type=int, default=0, help="index of the first seed used (default 0)")
     ap.add_argument("--max-pieces", type=int, default=500)
     ap.add_argument("--batch-size", type=int, default=64, help="games in flight (also generation batch)")
     ap.add_argument("--max-new-tokens", type=int, default=12)
@@ -46,9 +47,12 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print("WARNING: using TEST_SEEDS, which are reserved for M5. Do not use for model selection.", file=sys.stderr)
 
-    seeds = list(SEED_SETS[args.seed_set])[: args.n]
+    if args.seed_offset < 0:
+        print("error: --seed-offset must be >= 0", file=sys.stderr)
+        return 2
+    seeds = list(SEED_SETS[args.seed_set])[args.seed_offset : args.seed_offset + args.n]
     if not seeds:
-        print("error: --n must be >= 1", file=sys.stderr)
+        print("error: --n must be >= 1 and --seed-offset inside the set", file=sys.stderr)
         return 2
 
     # Heavy imports after argument validation so refusals are instant.
@@ -83,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
         "base_adapter": args.base_adapter,
         "seed_set": args.seed_set,
         "n": len(seeds),
+        "seed_offset": args.seed_offset,
         "batch_size": args.batch_size,
         "max_new_tokens": args.max_new_tokens,
         "device": policy.device,

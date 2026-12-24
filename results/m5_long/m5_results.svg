@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 290" width="1010" height="290" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" role="img" aria-label="M5 test results: mean score, lines and pieces per agent with 95% confidence intervals">
+<style>.bg{fill:#ffffff}.t1{fill:#191919}.t2{fill:#666666}.grid{stroke:#e5e5e5}.axis{stroke:#bdbdbd}.llm{fill:#257de0;stroke:#257de0}.base{fill:#8a8a8a;stroke:#8a8a8a}.ring{stroke:#ffffff}@media (prefers-color-scheme: dark){.bg{fill:#191919}.t1{fill:#efefef}.t2{fill:#9c9c9c}.grid{stroke:#333333}.axis{stroke:#555555}.llm{fill:#338ced;stroke:#338ced}.base{fill:#8f8f8f;stroke:#8f8f8f}.ring{stroke:#191919}}</style>
+<rect class="bg" width="1010" height="290"/>
+<text class="t1" x="16" y="22" font-size="14" font-weight="600">Final test: 40 held-out games, 1,000 pieces max</text>
+<text class="t2" x="16" y="40">Dot = mean, bar = 95% CI. Blue = trained 0.5B model, grey = non-LLM baseline.</text>
+<text class="t1" x="16" y="101.0">Random</text>
+<text class="t1" x="16" y="135.0">Heuristic 1-ply (tuned)</text>
+<text class="t1" x="16" y="169.0">Lines teacher (2-ply heuristic)</text>
+<text class="t1" x="16" y="203.0">Score teacher (2-ply)</text>
+<text class="t1" x="16" y="237.0">BlockMind SFT (main)</text>
+<text class="t1" x="230" y="72" font-weight="600">Score</text>
+<line class="grid" x1="230.0" x2="230.0" y1="80" y2="250"/>
+<text class="t2" x="230.0" y="266" text-anchor="middle">0</text>
+<line class="grid" x1="285.0" x2="285.0" y1="80" y2="250"/>
+<text class="t2" x="285.0" y="266" text-anchor="middle">20,000</text>
+<line class="grid" x1="340.0" x2="340.0" y1="80" y2="250"/>
+<text class="t2" x="340.0" y="266" text-anchor="middle">40,000</text>
+<line class="grid" x1="395.0" x2="395.0" y1="80" y2="250"/>
+<text class="t2" x="395.0" y="266" text-anchor="middle">60,000</text>
+<line class="grid" x1="450.0" x2="450.0" y1="80" y2="250"/>
+<text class="t2" x="450.0" y="266" text-anchor="middle">80,000</text>
+<line class="axis" x1="230" x2="230" y1="80" y2="250"/>
+<g><title>Random: score 0.0 ± 0.0</title><line class="base" x1="230.0" x2="230.0" y1="97.0" y2="97.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="230.0" cy="97.0" r="5" stroke-width="2"/></g>
+<g><title>Heuristic 1-ply (tuned): score 44,127.5 ± 224.9</title><line class="base" x1="350.7" x2="352.0" y1="131.0" y2="131.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="351.4" cy="131.0" r="5" stroke-width="2"/></g>
+<g><title>Lines teacher (2-ply heuristic): score 44,442.5 ± 174.9</title><line class="base" x1="351.7" x2="352.7" y1="165.0" y2="165.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="352.2" cy="165.0" r="5" stroke-width="2"/></g>
+<g><title>Score teacher (2-ply): score 62,842.5 ± 4,215.6</title><line class="base" x1="391.2" x2="414.4" y1="199.0" y2="199.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="402.8" cy="199.0" r="5" stroke-width="2"/></g>
+<g><title>BlockMind SFT (main): score 45,532.5 ± 1,099.0</title><line class="llm" x1="352.2" x2="358.2" y1="233.0" y2="233.0" stroke-width="2" stroke-linecap="round"/><circle class="llm ring" cx="355.2" cy="233.0" r="5" stroke-width="2"/></g>
+<text class="t1" x="498" y="72" font-weight="600">Lines cleared</text>
+<line class="grid" x1="498.0" x2="498.0" y1="80" y2="250"/>
+<text class="t2" x="498.0" y="266" text-anchor="middle">0</text>
+<line class="grid" x1="553.0" x2="553.0" y1="80" y2="250"/>
+<text class="t2" x="553.0" y="266" text-anchor="middle">100</text>
+<line class="grid" x1="608.0" x2="608.0" y1="80" y2="250"/>
+<text class="t2" x="608.0" y="266" text-anchor="middle">200</text>
+<line class="grid" x1="663.0" x2="663.0" y1="80" y2="250"/>
+<text class="t2" x="663.0" y="266" text-anchor="middle">300</text>
+<line class="grid" x1="718.0" x2="718.0" y1="80" y2="250"/>
+<text class="t2" x="718.0" y="266" text-anchor="middle">400</text>
+<line class="axis" x1="498" x2="498" y1="80" y2="250"/>
+<g><title>Random: lines cleared 0.0 ± 0.0</title><line class="base" x1="498.0" x2="498.0" y1="97.0" y2="97.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="498.0" cy="97.0" r="5" stroke-width="2"/></g>
+<g><title>Heuristic 1-ply (tuned): lines cleared 396.3 ± 0.7</title><line class="base" x1="715.6" x2="716.3" y1="131.0" y2="131.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="716.0" cy="131.0" r="5" stroke-width="2"/></g>
+<g><title>Lines teacher (2-ply heuristic): lines cleared 397.9 ± 0.4</title><line class="base" x1="716.6" x2="717.1" y1="165.0" y2="165.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="716.9" cy="165.0" r="5" stroke-width="2"/></g>
+<g><title>Score teacher (2-ply): lines cleared 374.0 ± 23.6</title><line class="base" x1="690.8" x2="716.7" y1="199.0" y2="199.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="703.7" cy="199.0" r="5" stroke-width="2"/></g>
+<g><title>BlockMind SFT (main): lines cleared 392.9 ± 9.2</title><line class="llm" x1="709.1" x2="718.0" y1="233.0" y2="233.0" stroke-width="2" stroke-linecap="round"/><circle class="llm ring" cx="714.1" cy="233.0" r="5" stroke-width="2"/></g>
+<text class="t1" x="766" y="72" font-weight="600">Pieces placed</text>
+<line class="grid" x1="766.0" x2="766.0" y1="80" y2="250"/>
+<text class="t2" x="766.0" y="266" text-anchor="middle">0</text>
+<line class="grid" x1="821.0" x2="821.0" y1="80" y2="250"/>
+<text class="t2" x="821.0" y="266" text-anchor="middle">250</text>
+<line class="grid" x1="876.0" x2="876.0" y1="80" y2="250"/>
+<text class="t2" x="876.0" y="266" text-anchor="middle">500</text>
+<line class="grid" x1="931.0" x2="931.0" y1="80" y2="250"/>
+<text class="t2" x="931.0" y="266" text-anchor="middle">750</text>
+<line class="grid" x1="986.0" x2="986.0" y1="80" y2="250"/>
+<text class="t2" x="986.0" y="266" text-anchor="middle">1,000</text>
+<line class="axis" x1="766" x2="766" y1="80" y2="250"/>
+<g><title>Random: pieces placed 20.5 ± 1.1</title><line class="base" x1="770.3" x2="770.7" y1="97.0" y2="97.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="770.5" cy="97.0" r="5" stroke-width="2"/></g>
+<g><title>Heuristic 1-ply (tuned): pieces placed 1,000.0 ± 0.0</title><line class="base" x1="986.0" x2="986.0" y1="131.0" y2="131.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="986.0" cy="131.0" r="5" stroke-width="2"/></g>
+<g><title>Lines teacher (2-ply heuristic): pieces placed 1,000.0 ± 0.0</title><line class="base" x1="986.0" x2="986.0" y1="165.0" y2="165.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="986.0" cy="165.0" r="5" stroke-width="2"/></g>
+<g><title>Score teacher (2-ply): pieces placed 949.7 ± 56.5</title><line class="base" x1="962.5" x2="986.0" y1="199.0" y2="199.0" stroke-width="2" stroke-linecap="round"/><circle class="base ring" cx="974.9" cy="199.0" r="5" stroke-width="2"/></g>
+<g><title>BlockMind SFT (main): pieces placed 989.1 ± 21.1</title><line class="llm" x1="978.9" x2="986.0" y1="233.0" y2="233.0" stroke-width="2" stroke-linecap="round"/><circle class="llm ring" cx="983.6" cy="233.0" r="5" stroke-width="2"/></g>
+</svg>

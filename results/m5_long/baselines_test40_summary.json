@@ -1,0 +1,158 @@
+{
+ "lines_weights": {
+  "lines": 0.628577,
+  "holes": 0.410117,
+  "aggregate_height": 0.640497,
+  "bumpiness": 0.162659
+ },
+ "score_weights": {
+  "tetris": 9.349,
+  "small_clear": -0.577,
+  "holes": 3.64,
+  "bumpiness": 0.111,
+  "aggregate_height": 0.06,
+  "well_blocked": 0.459,
+  "ready_rows": 0.234,
+  "danger": 2.507,
+  "safe_height": 8.0,
+  "well_column": 9
+ },
+ "runs": [
+  {
+   "pieces_placed": {
+    "mean": 20.475,
+    "std": 3.4204349138669485,
+    "ci95": 1.0600037617857778,
+    "min": 14,
+    "median": 20.5,
+    "max": 29
+   },
+   "lines_cleared": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0,
+    "median": 0.0,
+    "max": 0
+   },
+   "score": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 0,
+    "median": 0.0,
+    "max": 0
+   },
+   "game_over_rate": 1.0,
+   "invalid_action_rate": 0.0,
+   "n_games": 40,
+   "max_pieces": 1000,
+   "agent": "random",
+   "label": "random",
+   "seed_set": "TEST_SEEDS[100:140]",
+   "wall_seconds": 0.1
+  },
+  {
+   "pieces_placed": {
+    "mean": 1000.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 1000,
+    "median": 1000.0,
+    "max": 1000
+   },
+   "lines_cleared": {
+    "mean": 396.275,
+    "std": 2.2359282188836027,
+    "ci95": 0.6929213339189376,
+    "min": 390,
+    "median": 397.0,
+    "max": 399
+   },
+   "score": {
+    "mean": 44127.5,
+    "std": 725.5988905724705,
+    "ci95": 224.8654258662278,
+    "min": 43000,
+    "median": 44200.0,
+    "max": 45700
+   },
+   "game_over_rate": 0.0,
+   "invalid_action_rate": 0.0,
+   "n_games": 40,
+   "max_pieces": 1000,
+   "agent": "heuristic-1ply",
+   "label": "heuristic-1ply-tuned",
+   "seed_set": "TEST_SEEDS[100:140]",
+   "wall_seconds": 4.5
+  },
+  {
+   "pieces_placed": {
+    "mean": 1000.0,
+    "std": 0.0,
+    "ci95": 0.0,
+    "min": 1000,
+    "median": 1000.0,
+    "max": 1000
+   },
+   "lines_cleared": {
+    "mean": 397.925,
+    "std": 1.2725466592624413,
+    "ci95": 0.394366295466537,
+    "min": 393,
+    "median": 398.0,
+    "max": 399
+   },
+   "score": {
+    "mean": 44442.5,
+    "std": 564.3082047959253,
+    "ci95": 174.880924488636,
+    "min": 43400,
+    "median": 44400.0,
+    "max": 45600
+   },
+   "game_over_rate": 0.0,
+   "invalid_action_rate": 0.0,
+   "n_games": 40,
+   "max_pieces": 1000,
+   "agent": "heuristic-2ply",
+   "label": "lines-teacher-2ply",
+   "seed_set": "TEST_SEEDS[100:140]",
+   "wall_seconds": 72.3
+  },
+  {
+   "pieces_placed": {
+    "mean": 949.675,
+    "std": 182.27470854454822,
+    "ci95": 56.487517406724464,
+    "min": 101,
+    "median": 1000.0,
+    "max": 1000
+   },
+   "lines_cleared": {
+    "mean": 374.025,
+    "std": 76.05113000475404,
+    "ci95": 23.568489365570294,
+    "min": 24,
+    "median": 395.0,
+    "max": 398
+   },
+   "score": {
+    "mean": 62842.5,
+    "std": 13602.902034124923,
+    "ci95": 4215.58301516528,
+    "min": 2600,
+    "median": 66850.0,
+    "max": 70900
+   },
+   "game_over_rate": 0.075,
+   "invalid_action_rate": 0.0,
+   "n_games": 40,
+   "max_pieces": 1000,
+   "agent": "score-2ply",
+   "label": "score-teacher-2ply",
+   "seed_set": "TEST_SEEDS[100:140]",
+   "wall_seconds": 78.2
+  }
+ ]
+}

@@ -40,7 +40,7 @@ Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync          # install the project and test dependencies
-uv run pytest    # 607 tests: simulator, agents, data, SFT, GRPO, evaluation
+uv run pytest    # 611 tests: simulator, agents, data, SFT, GRPO, evaluation
 ```
 
 ## Usage

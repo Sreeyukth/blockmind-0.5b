@@ -661,3 +661,74 @@ On `DEV_SEEDS`, 1,000 games each, with a 500-piece horizon:
 - **Not changed:** no model, prompt or setting was changed after these
   results. TEST seeds 9,000,100 and above are unused.
 - **GPU used:** about 16.5 of 20 h.
+
+## D-029: Long-game test on unused TEST seeds (2026-12-24, M5 follow-up)
+
+- **Why:** at 500 pieces the lines metric saturates. 500 pieces allow at
+  most 200 lines, and the lines teacher, the 1-ply heuristic and SFT main
+  v2 are all within 4 lines of that with 0% game over (D-028). A longer
+  horizon tests whether the model keeps a playable board where the
+  shorter test cannot separate the agents.
+- **Seeds:** `TEST_SEEDS[100:140]`, i.e. 9,000,100–9,000,139. They are
+  unused so far. They are fixed before the run, and no other TEST seed is
+  used.
+- **Horizon:** 1,000 pieces, so at most 400 lines.
+- **Model:** SFT main v2 only (sha256 2d3f93b2…), with the same protocol
+  as D-027: merged LoRA, fp16, greedy, prompt-v2, 40 games in flight.
+  Score SFT is left out: it already lost 27% of 500-piece games, and the
+  GPU budget is limited.
+- **Baselines:** random, the 1-ply tuned heuristic, the lines teacher and
+  the score teacher. They run on CPU on the same seeds and horizon.
+- **Why 40 × 1,000 rather than 20 × 2,000:**
+  - Run #9 measured about 11 decisions/s with both 64 and 36 games in
+    flight, so time is set by the number of decisions.
+  - 40,000 decisions comes to about 1.0–1.1 GPU hours, within the
+    approved 1.1 h.
+  - Fewer than 36 games in flight is untested, and a 20-game batch might
+    be slower.
+  - 40 games also give a better estimate of the game-over rate.
+- **Reported:**
+  - lines, score, pieces and game-over rate;
+  - paired SFT minus lines teacher;
+  - all games replay-verified (`m5_report --dir results/m5_long --n 40
+    --decision D-029`).
+- **Not done:** nothing is tuned or selected on these results. No model,
+  prompt or setting changes after them.
+- **Code:**
+  - `--seed-offset` was added to `eval_llm` and `run_m5_baselines`.
+  - `m5_report` now scales its axes to the horizon and refuses agents
+    run on different seeds or horizons.
+  - The new Kaggle mode is `m5_long`.
+
+## D-030: Long-game test results (2026-12-24, M5 follow-up)
+
+- **Run:** Kaggle notebook v10, mode `m5_long`; it completed. GPU time was
+  0.98 h, within the approved 1.1 h. No reply failed to parse (0 of
+  39,563 decisions).
+- **Integrity:** `m5_report` replayed all 200 games from their recorded
+  actions, and every one matched its record.
+- **Results**, `TEST_SEEDS[100:140]`, 1,000 pieces, at most 400 lines
+  (`results/m5_long/m5_summary.md`):
+
+  | Agent | Lines | Score | Game over |
+  |---|---|---|---|
+  | Heuristic 1-ply (tuned) | 396.3 ± 0.7 | 44,128 ± 225 | 0 / 40 |
+  | Lines teacher (2-ply) | 397.9 ± 0.4 | 44,442 ± 175 | 0 / 40 |
+  | Score teacher (2-ply) | 374.0 ± 23.6 | 62,842 ± 4,216 | 3 / 40 |
+  | **BlockMind SFT (main)** | 392.9 ± 9.2 | 45,532 ± 1,099 | 1 / 40 |
+
+- **Main result:**
+  - SFT main v2 lost one game: seed 9,000,130, where it topped out after
+    563 pieces with 208 lines. On that seed the lines teacher cleared 398
+    lines and the 1-ply heuristic 396.
+  - In the other 39 games it cleared 397.7 lines on average (minimum 395),
+    0.2 below the teacher on the same seeds.
+  - It scored more than the teacher on 36 of 40 seeds (+1,090 ± 1,105),
+    the same pattern as at 500 pieces.
+- **Reading:** across 140 TEST games this is the first game SFT has lost.
+  Neither heuristic lost any of the 40 long games. One loss in 40 is too
+  few to estimate a rate. It does show that the model's play is not as
+  reliably safe as its teacher's over a longer horizon.
+- **Not changed:** no model, prompt or setting changed after these
+  results. TEST seeds 9,000,140 and above are unused.
+- **GPU used:** about 17.5 of 20 h.

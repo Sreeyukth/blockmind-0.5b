@@ -11,6 +11,7 @@
 #   grpo_pilot: 30 GRPO steps; grpo_main: full configs/grpo.yaml run, only after a healthy pilot;
 #   grpo_eval: val500 + GRPO_EVAL_GAMES (50) DEV games of the GRPO policy (D-021, D-022)
 #   m5_test: final M5 evaluation of SFT main v2 and score SFT on 100 TEST_SEEDS (D-027)
+#   m5_long: long-game test, SFT main v2 on TEST_SEEDS[100:140], 1,000 pieces (D-029)
 #   score_sft: continue the prompt-v2 SFT adapter on score-teacher demonstrations (D-025);
 #            val500 of the starting adapter and the new one on score_val, + 50 DEV games
 #   pilot_v2 / pilot_v1long: prompt A/B (decisions.md D-018): 600 steps x 16 at lr 5e-4, same
@@ -175,6 +176,19 @@ PYEOF
       done
       END=$(date +%s)
       echo "{\"mode\":\"m5_test\",\"total_gpu_seconds\":$((END-START))}" | tee $OUT/$RUN/gpu_time.json
+      return 0 ;;
+    m5_long)
+      # Long-game test (decisions.md D-029): SFT main v2 on TEST_SEEDS[100:140] (unused so far),
+      # 1,000 pieces, same protocol as m5_test.
+      RUN=m5_long; PV=prompt-v2; START=$(date +%s)
+      [ -n "$SFT_ADAPTER" ] || { echo "SFT adapter dataset not found"; return 1; }
+      mkdir -p $OUT/$RUN
+      python -m blockmind.experiments.eval_llm --model $MODEL --adapter $SFT_ADAPTER --merge-adapter \
+        --seed-set TEST_SEEDS --allow-test-seeds --seed-offset 100 --n 40 --max-pieces 1000 --batch-size 40 \
+        --prompt-version $PV --out $OUT/$RUN/sft_main_v2_test40.json || return 1
+      END=$(date +%s)
+      echo "{\"mode\":\"m5_long\",\"model\":\"sft_main_v2\",\"total_gpu_seconds\":$((END-START))}" \
+        | tee $OUT/$RUN/gpu_time.json
       return 0 ;;
     *) echo "unknown mode $MODE"; return 2 ;;
   esac

@@ -1,6 +1,7 @@
 """M5 report: tables, figure and sample trajectories from the TEST-seed runs (decisions.md D-027).
 
     uv run python -m blockmind.experiments.m5_report
+    uv run python -m blockmind.experiments.m5_report --dir results/m5_long --n 40 --decision D-029
 
 Reads results/m5/<label>_test<N>.json for every agent present, replays every game from its recorded
 actions (the replayed lines and score must match the record, or the report stops), and writes:
@@ -71,8 +72,12 @@ def load(out_dir: Path, n: int) -> dict:
                 raise SystemExit(f"replay mismatch: {label} seed {g['seed']}: {m} vs record")
             for k in clears:
                 clears[k] += c[k]
-        agents[label] = {"name": name, "llm": is_llm, "summary": data["summary"], "games": games,
+        agents[label] = {"name": name, "max_pieces": max_pieces, "llm": is_llm, "summary": data["summary"], "games": games,
                          "clears_per_game": {k: v / len(games) for k, v in clears.items()}}
+    # Paired comparisons need every agent on the same seeds and horizon.
+    setups = {(tuple(g["seed"] for g in a["games"]), a["max_pieces"]) for a in agents.values()}
+    if len(setups) > 1:
+        raise SystemExit(f"agents in {out_dir} were not run on the same seeds and max_pieces")
     return agents
 
 
@@ -129,9 +134,14 @@ def comparisons(agents: dict) -> tuple[list[dict], str]:
     return out, md
 
 
-def svg(rows: list[dict]) -> str:
-    """Three small-multiple panels, one per metric (no shared or dual axis): dot = mean, bar = 95% CI."""
-    panels = [("score", "Score", 40000), ("lines", "Lines cleared", 200), ("pieces", "Pieces placed", 500)]
+def svg(rows: list[dict], max_pieces: int = 500) -> str:
+    """Three small-multiple panels, one per metric (no shared or dual axis): dot = mean, bar = 95% CI.
+
+    Axes end at what the horizon allows: max_pieces pieces, 0.4 lines per piece (4 cells per piece,
+    10 per line) and 80 points per piece (40,000 at 500 pieces, above every agent so far)."""
+    panels = [("score", "Score", 80 * max_pieces), ("lines", "Lines cleared", max_pieces * 4 // 10),
+              ("pieces", "Pieces placed", max_pieces)]
+    n_games = rows[0]["n_games"] if rows else 0
     label_w, panel_w, gap, row_h, top, bottom = 230, 220, 48, 34, 80, 40
     width = label_w + len(panels) * panel_w + (len(panels) - 1) * gap + 24
     height = top + len(rows) * row_h + bottom
@@ -144,8 +154,8 @@ def svg(rows: list[dict]) -> str:
          ".grid{stroke:#333333}.axis{stroke:#555555}.llm{fill:#338ced;stroke:#338ced}.base{fill:#8f8f8f;stroke:#8f8f8f}"
          ".ring{stroke:#191919}}</style>"),
          f'<rect class="bg" width="{width}" height="{height}"/>',
-         ('<text class="t1" x="16" y="22" font-size="14" font-weight="600">Final test: 100 held-out games, '
-         '500 pieces max</text>'),
+         (f'<text class="t1" x="16" y="22" font-size="14" font-weight="600">Final test: {n_games} held-out games, '
+         f'{max_pieces:,} pieces max</text>'),
          '<text class="t2" x="16" y="40">Dot = mean, bar = 95% CI. Blue = trained 0.5B model, grey = non-LLM baseline.</text>']
     for i, r in enumerate(rows):
         y = top + i * row_h + row_h / 2
@@ -180,7 +190,8 @@ def trajectories(agents: dict) -> str:
     # Seed with the median score-SFT score (or SFT if only that exists): a typical game, not a cherry-pick.
     ref = agents[llms[-1]]["games"]
     seed = sorted(ref, key=lambda g: (g["score"], g["seed"]))[len(ref) // 2]["seed"]
-    out.append(f"Sample trajectories on TEST seed {seed} (median score-SFT game). '#' = filled, '.' = empty.\n")
+    out.append(f"Sample trajectories on TEST seed {seed} (median {agents[llms[-1]]['name']} game by score). "
+               "'#' = filled, '.' = empty.\n")
     for k in llms:
         g = next(x for x in agents[k]["games"] if x["seed"] == seed)
         out.append(f"=== {agents[k]['name']}: lines {g['lines_cleared']}, score {g['score']}, "
@@ -203,18 +214,22 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", type=Path, default=Path("results/m5"))
     ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--decision", default="D-027", help="decisions.md entry that defines this run")
     args = ap.parse_args(argv)
     agents = load(args.dir, args.n)
     if not agents:
         raise SystemExit(f"no results in {args.dir}")
     rows, md_table = table(agents)
     comps, md_comp = comparisons(agents)
+    first = next(iter(agents.values()))
+    max_pieces, seeds = first["max_pieces"], [g["seed"] for g in first["games"]]
     (args.dir / "m5_summary.json").write_text(json.dumps({"agents": rows, "paired": comps}, indent=1))
     (args.dir / "m5_summary.md").write_text(
-        f"# M5 final evaluation: first {args.n} TEST_SEEDS, 500 pieces (D-027)\n\n"
+        f"# M5 final evaluation: {len(seeds)} TEST_SEEDS ({seeds[0]:,}–{seeds[-1]:,}), "
+        f"{max_pieces:,} pieces ({args.decision})\n\n"
         "All games replayed from their recorded actions; replayed lines and score match every record.\n\n"
         f"{md_table}\n## Paired comparisons (same seeds)\n\n{md_comp}")
-    (args.dir / "m5_results.svg").write_text(svg(rows))
+    (args.dir / "m5_results.svg").write_text(svg(rows, max_pieces))
     traj = trajectories(agents)
     if traj:
         (args.dir / "sample_trajectories.txt").write_text(traj)

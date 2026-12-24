@@ -1,4 +1,4 @@
-Sample trajectories on TEST seed 9000037 (median score-SFT game). '#' = filled, '.' = empty.
+Sample trajectories on TEST seed 9000037 (median BlockMind score-SFT game by score). '#' = filled, '.' = empty.
 
 === BlockMind SFT (main): lines 191, score 22000, pieces 500, game over False ===
 after 100    after 300    final     

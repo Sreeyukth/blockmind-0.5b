@@ -167,3 +167,17 @@ def test_eval_llm_cli_records_base_adapter(tmp_path, tiny_dir, adapter_a, adapte
     summary = json.loads(out.read_text())["summary"]
     assert summary["run"]["base_adapter"] == adapter_a
     assert summary["run"]["adapter"] == adapter_b
+
+
+def test_eval_llm_cli_seed_offset_selects_later_seeds(tmp_path, tiny_dir):
+    from blockmind.seeds import DEV_SEEDS
+
+    out = tmp_path / "res.json"
+    rc = eval_llm.main([
+        "--model", tiny_dir, "--device", "cpu", "--n", "2", "--seed-offset", "3", "--max-pieces", "2",
+        "--batch-size", "2", "--max-new-tokens", "6", "--out", str(out),
+    ])
+    assert rc == 0
+    data = json.loads(out.read_text())
+    assert sorted(g["seed"] for g in data["games"]) == list(DEV_SEEDS)[3:5]
+    assert data["summary"]["run"]["seed_offset"] == 3

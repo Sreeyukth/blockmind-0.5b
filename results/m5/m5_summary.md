@@ -1,4 +1,4 @@
-# M5 final evaluation: first 100 TEST_SEEDS, 500 pieces (D-027)
+# M5 final evaluation: 100 TEST_SEEDS (9,000,000–9,000,099), 500 pieces (D-027)
 
 All games replayed from their recorded actions; replayed lines and score match every record.
 
