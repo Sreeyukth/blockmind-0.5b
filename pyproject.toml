@@ -1,7 +1,8 @@
 [project]
 name = "blockmind"
 version = "0.1.0"
-description = "BlockMind: a Tetris decision-making model trained with SFT and GRPO (simulator, baselines, training pipeline)"
+description = "BlockMind: a 0.5B language model fine-tuned to play a falling-block puzzle game (simulator, baselines, SFT and GRPO pipeline)"
+license = "Apache-2.0"
 authors = [
     { name = "Sreeyukth", email = "sreeyukt@gmail.com" }
 ]

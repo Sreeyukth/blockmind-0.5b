@@ -212,7 +212,7 @@ class RightPadCollator:
 # --------------------------------------------------------------------------------------
 
 
-def collect_versions() -> dict:
+def collect_versions(prompt_version: str = PROMPT_VERSION) -> dict:
     import accelerate
     import peft
     import torch
@@ -229,7 +229,7 @@ def collect_versions() -> dict:
         "cuda_available": cuda,
         "cuda_device_name": torch.cuda.get_device_name(0) if cuda else None,
         "mps_available": bool(getattr(torch.backends, "mps", None) and torch.backends.mps.is_available()),
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": prompt_version,
     }
 
 
@@ -418,7 +418,7 @@ def run_sft(cfg: SFTConfig) -> Path:
         }
     )
     (run_dir / "resolved_config.yaml").write_text(yaml.safe_dump(resolved, sort_keys=False))
-    (run_dir / "versions.json").write_text(json.dumps(collect_versions(), indent=2) + "\n")
+    (run_dir / "versions.json").write_text(json.dumps(collect_versions(cfg.prompt_version), indent=2) + "\n")
 
     trainer.train()
     if torch.cuda.is_available() and not cfg.use_cpu:

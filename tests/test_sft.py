@@ -193,6 +193,7 @@ def test_three_step_training_run_writes_artefacts(tmp_path, tiny_model_dir, reco
     for k in ("python", "torch", "transformers", "peft", "accelerate", "cuda_device_name"):
         assert k in versions
     assert versions["transformers"].split(".")[0] == "5"
+    assert versions["prompt_version"] == resolved["prompt_version"]
 
     rows = [json.loads(line) for line in (run / "metrics.jsonl").read_text().splitlines()]
     train_rows = [r for r in rows if "loss" in r]
@@ -281,3 +282,9 @@ def test_init_adapter_continues_from_existing_weights(tmp_path, tiny_model_dir, 
     w1 = load_file(next((second / "adapter").glob("adapter_model.*")))
     assert set(w1) == set(w0)
     assert any(not w1[k].allclose(w0[k]) for k in w0)
+
+
+def test_versions_record_the_prompt_version_used():
+    from blockmind.training.sft import collect_versions
+
+    assert collect_versions("prompt-v2")["prompt_version"] == "prompt-v2"
